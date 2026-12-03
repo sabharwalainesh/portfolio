@@ -6,7 +6,7 @@
 const DATA = {
   name: "ainesh sabharwal",
   role: "cs @ uc berkeley",
-  tagline: "i build ios apps, computer vision and ai tools that run on-device.\nmostly interested in software that stays fast and gets out of your way.",
+  tagline: "cs student at berkeley. i make ios apps and ai tools,\nand do research on making local laws searchable.",
   resumeFile: "Ainesh_Sabharwal_Resume.pdf",
 
   ascii: [
@@ -19,31 +19,24 @@ const DATA = {
   ].join("\n"),
 
   about: [
-    { c: "cm", t: "// about.txt, last saved: today" },
+    { c: "cm", t: "// about.txt" },
     { c: "", t: "" },
     { c: "kw", t: "const ", x: 'name   = "ainesh sabharwal";' },
     { c: "kw", t: "const ", x: 'school = "uc berkeley, cdss";' },
     { c: "kw", t: "const ", x: "grad   = 2029;" },
     { c: "", t: "" },
-    { c: "cm", t: "// from cypress, tx. finished high school 2nd in a class of 921." },
-    { c: "cm", t: "// started building side projects then and never really stopped," },
-    { c: "cm", t: "// usually because i wanted a tool that didn't exist yet." },
+    { c: "cm", t: "// from cypress, tx. graduated from bridgeland high school in 2026," },
+    { c: "cm", t: "// 2nd in a class of 921." },
     { c: "", t: "" },
     { c: "kw", t: "focus", x: " = ['ios apps', 'on-device ai', 'computer vision', 'retrieval and search'];" },
     { c: "kw", t: "also", x: "  = ['eagle scout', 'taekwondo black belt'];" },
     { c: "", t: "" },
-    { c: "cm", t: "// right now: research apprentice at the local laws observatory," },
-    { c: "cm", t: "// making u.s. local law searchable, and building drawly, a notes" },
-    { c: "cm", t: "// app whose handwriting and speech models run on the device." },
+    { c: "cm", t: "// right now: research assistant with the local laws observatory" },
+    { c: "cm", t: "// at berkeley, plus drawly, a notes app for iphone and mac." },
     { c: "", t: "" },
-    { c: "cm", t: "// latest: age estimator, a vision pipeline that reports a range and" },
-    { c: "cm", t: "// an uncertain verdict instead of pretending to know your age, and" },
-    { c: "cm", t: "// supertutor, a hackathon tutor that reads the work you actually wrote." },
+    { c: "cm", t: "// recent: safenight and supertutor (hackathons), age estimator." },
     { c: "", t: "" },
-    { c: "cm", t: "// what i want out of a piece of software:" },
-    { c: "kw", t: "rules", x: " = ['fast by default', 'quiet ui', 'nothing leaves the machine'];" },
-    { c: "", t: "" },
-    { c: "cm", t: "// currently looking for summer internships." },
+    { c: "cm", t: "// looking for a summer 2027 internship." },
   ],
 
   skills: [
@@ -55,23 +48,29 @@ const DATA = {
   ],
 
   tapes: [
-    { role: "undergraduate research apprentice", org: "local laws observatory | uc berkeley urap", when: "sep 2026 - present", logo: "assets/logos/berkeley.png",
-      note: "making u.s. local law searchable. i built a gemini extraction pipeline with structured json output to classify municipal regulations across locus's 2.2m-row corpus, wrote python and duckdb filters that recovered 168k overlooked licensing and permitting sections, and built a multi-annotator review interface to check model output against human labels." },
-    { role: "lead instructor", org: "icode", when: "oct 2025 - mar 2026", logo: "assets/logos/icode.png",
-      note: "taught programming to k-12 students through project-based classes, and helped them debug their own software and hardware." },
-    { role: "unofficial teaching assistant", org: "bridgeland high school cs department", when: "aug 2025 - may 2026", logo: "assets/logos/bridgeland.png",
-      note: "volunteered with the cs department on a data structures and algorithms course: graded work, recorded instructional videos explaining algorithms, and wrote worksheets and practice problems." },
+    { role: "undergraduate research assistant", org: "local laws observatory (locus), uc berkeley", when: "sep 2026 - present", logo: "assets/logos/berkeley.png",
+      note: "the lab is trying to make u.s. local laws searchable. i'm building a gemini pipeline that sorts municipal regulations from a 2.2m-row corpus into structured json, python and duckdb filters that turned up about 168k licensing and permitting sections we'd been missing, and a review tool so several people can check the model's labels against their own." },
+    { role: "lead instructor", org: "icode school, cypress tx", when: "oct 2025 - mar 2026", logo: "assets/logos/icode.png",
+      note: "part-time job teaching python, java and roblox to k-12 kids, mostly through projects. i also worked with the director on reworking the curriculum so it matched where students actually were." },
+    { role: "teaching assistant (volunteer)", org: "bridgeland high school cs department", when: "aug 2025 - may 2026", logo: "assets/logos/bridgeland.png",
+      note: "helped with the data structures and algorithms class my senior year. graded, recorded videos walking through algorithms, and wrote worksheets and practice problems." },
     { role: "student researcher", org: "algoverse ai research", when: "aug 2024 - may 2025", logo: "assets/logos/algoverse.png",
-      note: "research on retrieval-augmented generation: having a model pull from source documents before answering, and measuring whether the answers actually got better." },
+      note: "worked on a rag pipeline that writes multiple choice questions from textbook chapters (it's in projects as aqg rag pipeline)." },
     { role: "b.a. computer science", org: "uc berkeley (cdss)", when: "class of 2029", logo: "assets/logos/berkeley.png",
-      note: "college of computing, data science & society. currently taking cs 61a." },
+      note: "college of computing, data science, and society. first year, taking cs 61a." },
     { role: "bridgeland high school", org: "cypress, tx", when: "class of 2026", logo: "assets/logos/bridgeland.png",
-      note: "rank 2 of 921. data structures and algorithms in java, ap physics c, fbla and tsa." },
+      note: "salutatorian, 2 of 921. did fbla and tsa, took data structures and algorithms in java." },
   ],
 
   projects: [
+    { name: "safenight", tag: "typescript · agents", meta: "hackathon, nov 2026",
+      look: { tree: ["spacetimedb/", "web/", "mobile/", "bridge/", "docs/", "scripts/", "spacetime.json", "README.md"],
+        langs: [["typescript", 92], ["css", 5], ["javascript", 1], ["swift", 1], ["other", 1]], stats: [["language", "typescript"], ["tests", "160+"], ["last push", "nov 2026"]] },
+      body: "an app for getting a friend group home safe after a night out. you start\na group for the night, choose who can see your location, pick a driver,\nand check in when you're home.\n\nif someone reports a concern, or a friend stops responding, an nvidia\nnemotron agent figures out what to do next: call a buddy through an\nelevenlabs voice agent, try the backup buddy, look up a ride. it never\ncontacts real emergency services.\n\nthe whole backend is spacetimedb, with a react web app on top. two-person\nteam, i wrote most of the commits.",
+      link: "https://github.com/sabharwalainesh/SafeNight",
+      demo: "https://safenight-liart.vercel.app" },
     { name: "supertutor", tag: "typescript · mcp", meta: "mtc x grammarly hackathon",
-      body: "a tutor that reads the work you actually wrote. you draft code, math steps\nor an essay in a monaco editor, import the assignment from canvas, and the\ntutor answers inside superhuman go through a connector you own.\n\nit asks a diagnostic question before it explains, and it will not hand over\nthe finished solution. nine mcp tools, per-student tokens stored only as\nhashes, every assignment scoped to its owner.\n\nbuilt in a weekend with two teammates. i owned the shared contracts, auth,\nthe server and the mcp connection.",
+      body: "ai tutor that looks at your own work before it helps. you import an\nassignment from canvas, write code, math or an essay in the editor, and ask\nthe tutor in superhuman go.\n\nit asks you a question first to see where you're stuck, and it won't just\ngive you the answer. there are nine mcp tools, and each student's data is\nlocked to them with hashed tokens they can revoke.\n\nbuilt over a weekend with two teammates. i did the shared types, auth,\nthe server and the mcp connection.",
       link: "https://github.com/sabharwalainesh/SuperTutor",
       demo: "https://www.youtube.com/watch?v=K8NShsITw6s",
       loop: "assets/media/supertutor-loop.mp4",
@@ -80,49 +79,53 @@ const DATA = {
         { type: "image", src: "assets/media/supertutor-editor.png", cap: "the editor the tutor reads from" },
       ] },
     { name: "age estimator", tag: "python · vision", meta: "oct 2026 - present",
-      body: "estimates apparent age from a photo or video, and whether someone is likely\nunder 18. three models chained: yunet finds the face, a 15-bin yolov8\nclassifier gives a distribution over ages, a body model takes over when the\nface is too small to read.\n\nthe honest part is the uncertainty. no model separates a 17 year old from a\n19 year old, so every subject gets a range and an explicit uncertain verdict\ninstead of one confident number.\n\ntrained on 100k+ images. cut error in the 16-17 band from 6.85 to 4.01\nyears, 84.5% of minors caught at a 1.3% false flag rate, and six-view\naveraging took verdict flips on mirroring from 7.1% to zero.",
+      body: "guesses how old someone looks in a photo or video, and whether they're\nprobably under 18. it chains three models: yunet finds the face, a yolov8\nclassifier gives a spread of likely ages, and a body model takes over when\nthe face is too small.\n\nyou can't really tell a 17 year old from a 19 year old by their face, so\nit gives a range and says \"uncertain\" when it should.\n\ntrained on 100k+ images. error for 16-17 year olds went from 6.85 to 4.01\nyears, it catches 84.5% of minors with a 1.3% false flag rate, and\naveraging six views stopped mirrored images from flipping the result.",
       link: "https://github.com/sabharwalainesh/age-estimator",
       loop: "assets/media/age-estimator-loop.mp4",
       media: [
         { type: "video", src: "assets/media/age-estimator.mp4", poster: "assets/media/age-estimator.jpg", cap: "running a face through the pipeline: verdict, estimated age and the 80% range" },
       ] },
-    { name: "drawly", tag: "swift / swiftui", meta: "in progress",
+    { name: "drawly", tag: "swift / swiftui", meta: "jul 2026 - present",
       look: { tree: ["DrawlyiOS/", "DrawlyMacOS/", "Packages/", "  DrawlyCore/", "Drawly.xcodeproj", "project.yml", "README.md"],
         langs: [["swift", 100]], stats: [["language", "swift"], ["source", "142 kb"], ["last push", "jul 2026"]] },
-      body: "notes app for iphone and mac. typing and sketches sync live between paired\ndevices over a direct peer-to-peer connection, with icloud as backup.\n\nhandwriting recognition, voice transcription and summarization all run on the\ndevice itself. sketches export to vector svg.", link: "https://github.com/sabharwalainesh/drawly" },
-    { name: "apathyai", tag: "python · contributor", meta: "on-device copilot",
+      body: "notes app for iphone and mac. notes and sketches sync between your\ndevices directly over peer-to-peer, with icloud as a backup.\n\nhandwriting recognition, voice transcription and summaries run on the\ndevice. it also scans documents, and sketches export as svg.", link: "https://github.com/sabharwalainesh/drawly" },
+    { name: "apathyai", tag: "python · contributor", meta: "jun - aug 2026",
       look: { tree: ["backend/", "desktop/", "  src/", "  src-tauri/", "research/", "memory/", "HOW-IT-WORKS.md", "README.md"],
         langs: [["python", 74], ["typescript", 10], ["css", 8], ["html", 5], ["rust", 4]], stats: [["language", "python + rust"], ["source", "254 kb"], ["last push", "jul 2026"]] },
-      body: "desktop assistant that runs entirely on-device, so nothing leaves the machine.\nit reads on-screen context to summarize long documents and suggest\nspreadsheet and form entries.", link: "https://github.com/qurashisohaib/ApathyAI" },
-    { name: "huddlehub", tag: "typescript", meta: "fbla 25-26",
+      body: "desktop assistant that runs on local models, so your screen never gets\nsent anywhere. it reads what's on screen to summarize long documents and\nfill in spreadsheets and forms.\n\nco-built with one other person. i added the auth, rate limiting, and\nhiding sensitive info in what it captures.", link: "https://github.com/qurashisohaib/ApathyAI" },
+    { name: "huddlehub", tag: "typescript", meta: "2nd in state, fbla 2026",
       look: { tree: ["src/", "  components/", "  pages/", "  contexts/", "  integrations/", "  test/", "scripts/", "README.md"],
         langs: [["typescript", 95], ["plpgsql", 2], ["javascript", 1], ["css", 1]], stats: [["language", "typescript"], ["source", "892 kb"], ["last push", "oct 2026"]] },
-      body: "full-stack site for finding, reviewing and saving local businesses.\n\nowners get a dashboard to manage their listing and see how people are\nfinding them.", link: "https://github.com/sabharwalainesh/huddle" },
+      body: "site for finding, reviewing and saving local businesses. owners get a\ndashboard to edit their listing and see their traffic.\n\nmade for fbla coding & programming. took 2nd in texas.", link: "https://github.com/sabharwalainesh/huddle" },
     { name: "bridgeland arena hub", tag: "typescript", meta: "3rd, fbla nationals",
       look: { tree: ["src/", "  components/", "  pages/", "  hooks/", "  integrations/", "supabase/", "  migrations/", "README.md"],
         langs: [["typescript", 97], ["plpgsql", 2], ["css", 1]], stats: [["language", "typescript"], ["source", "560 kb"], ["last push", "aug 2026"]] },
-      body: "ticketing and box office platform for a school venue: seat selection,\ncheckout and event management.\n\ntook 3rd in website design at fbla nationals in 2025.", link: "https://github.com/sabharwalainesh/bridgeland-arena-hub" },
+      body: "ticketing site for the venue at bridgeland: 2d and 3d seat maps, pricing\nby section, paypal checkout and admin tools for running events.\n\ntook 3rd in website design at fbla nationals in 2025.", link: "https://github.com/sabharwalainesh/bridgeland-arena-hub" },
     { name: "aqg rag pipeline", tag: "python · rag", meta: "algoverse research",
       look: { tree: ["Automated_Question_Generation.ipynb", "data.json", "generated_mcq_questions_with_topics_no_dupes.json", "requirements.txt", "CITATION.cff", "README.md"],
         langs: [["jupyter notebook", 100]], stats: [["language", "python"], ["source", "23 kb"], ["last push", "aug 2026"]] },
-      body: "retrieval-augmented pipeline that writes multiple choice questions from\nopenstax textbook chapters: chunk the chapter, embed it into chroma, pull\nthe top passages for a topic and generate a grounded question with\ndistractors, an answer and a rationale.\n\nthe point was to see how far retrieval gets you with no fine-tuning, so\nswapping the corpus swaps the subject. generation works end to end; the\nbloom's taxonomy grading stage was never finished, and the repo says so.",
+      body: "retrieval-augmented pipeline that writes multiple choice questions from\nopenstax textbook chapters: chunk the chapter, embed it into chroma, pull\nthe top passages for a topic and generate a grounded question with\ndistractors, an answer and a rationale.\n\ni wanted to see how far retrieval gets you without fine-tuning. swap the\ntextbook and you get questions on a new subject. generation works, but i\nnever finished the bloom's taxonomy grading step.",
       link: "https://github.com/sabharwalainesh/AQG-RAG-Pipeline" },
     { name: "ds&a labs", tag: "java", meta: "github.com/sabharwalainesh",
       look: { tree: ["Greedy-Huffman/", "  HuffmanCompressor.java", "20questions/", "  QuestionsGame.java", "guitarHero/", "  RingBuffer.java", "imageEnhancerLab/", "  ImageEnhancerwithUndoandRedo.java"],
         langs: [["java", 100]], stats: [["repos", "4"], ["language", "java"], ["last push", "jul 2026"]] },
-      body: "a set of java projects i built to work through data structures properly:\n\nhuffman compressor that builds a code tree and packs the output to bits.\n20 questions, a guessing game on a binary tree that grows as you play.\nkarplus-strong guitar synthesis running on a ring buffer.\nimage editor with filters and undo backed by a stack.",
+      body: "java projects from my data structures class:\n\nhuffman compressor that builds a code tree and writes the output as bits.\n20 questions on a binary tree that learns new answers as you play.\nguitar string synthesis (karplus-strong) on a ring buffer.\nimage editor with filters and undo/redo using stacks.",
       link: "https://github.com/sabharwalainesh" },
   ],
 
   honors: [
     { ico: "①", b: "rank 2 of 921", s: "bridgeland high school", tag: "academics", c: "#ffcf6b",
-      note: "second in my graduating class, across four years of coursework." },
-    { ico: "▮", b: "3rd place, website design", s: "fbla nationals", tag: "competition", c: "#5fb0ff",
-      note: "built the site end to end and placed third at the national conference." },
+      note: "salutatorian, class of 2026." },
+    { ico: "▮", b: "3rd in the nation, website design", s: "fbla, jul 2025", tag: "competition", c: "#5fb0ff",
+      note: "for bridgeland arena hub, a ticketing site for our school's venue." },
+    { ico: "②", b: "2nd in state, coding & programming", s: "fbla texas, mar 2026", tag: "competition", c: "#c08cff",
+      note: "for huddlehub, a local business directory." },
+    { ico: "$", b: "2nd in state, financial statement analysis", s: "fbla texas, apr 2024", tag: "competition", c: "#6be0d0",
+      note: "an accounting event, reading and analyzing company financials." },
     { ico: "⇡", b: "eagle scout", s: "boy scouts of america", tag: "service", c: "#7fdc7f",
-      note: "highest rank in scouts bsa, earned through a service project i led." },
+      note: "highest rank in scouting. had to plan and lead a service project to get it." },
     { ico: "◆", b: "black belt", s: "taekwondo", tag: "discipline", c: "#ff8f8f",
-      note: "first dan, after years of training and gradings." },
+      note: "first degree black belt." },
   ],
 
   contact: {
@@ -887,12 +890,15 @@ async function stageSwap(card) {
 /* ============================================================
    ASK, Claude-style chat over the same data
    ============================================================ */
+// bodies are written with hard wraps; join single newlines so the text reflows to the pane
+const flow = (t) => t.replace(/(?<!\n)\n(?!\n)/g, " ");
+const demoLabel = (u) => /youtu\.?be/.test(u) ? "▶ watch the demo on youtube" : "↗ try it live";
 function chatAnswer(q) {
   const t = q.toLowerCase(), c = DATA.contact;
   const li = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
   if (/project|built|build|made|ship/.test(t))
     return `<p>what he's built so far:</p>` + li(DATA.projects.map((p) =>
-      `<b>${esc(p.name)}</b> <i>(${esc(p.tag)})</i>, ${esc(p.body.split("\n")[0])}${p.link ? ` <a href="${esc(p.link)}" target="_blank" rel="noopener">repo ↗</a>` : ""}${p.demo ? ` <a href="${esc(p.demo)}" target="_blank" rel="noopener">demo ↗</a>` : ""}`)) +
+      `<b>${esc(p.name)}</b> <i>(${esc(p.tag)})</i>, ${esc(flow(p.body).split(/(?<=\.)\s/)[0])}${p.link ? ` <a href="${esc(p.link)}" target="_blank" rel="noopener">repo ↗</a>` : ""}${p.demo ? ` <a href="${esc(p.demo)}" target="_blank" rel="noopener">demo ↗</a>` : ""}`)) +
       `<p>ask about any of them, or open the <a href="#projects" data-goto="projects">projects folder</a>.</p>`;
   if (/skill|stack|language|tool|know|tech/.test(t))
     return `<p>what he works with:</p>` + li(DATA.skills.map((k) => `<b>${esc(k.g)}</b>, ${esc(k.v)}`));
@@ -1079,7 +1085,7 @@ function renderFinder() {
       </div>
       <div class="fstage__art">${art}${vid ? `<button class="fstage__fs" type="button" title="full screen">⤢ full screen</button>` : ""}</div>
       ${cap ? `<p class="fstage__cap">${esc(cap)}</p>` : ""}
-      <div class="fstage__links">${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">▶ watch on youtube</a>` : ""}${p.link ? `<a class="finder__repo" href="${esc(p.link)}" target="_blank" rel="noopener">${GH_MARK}open source →</a>` : ""}</div>`;
+      <div class="fstage__links">${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${demoLabel(p.demo)}</a>` : ""}${p.link ? `<a class="finder__repo" href="${esc(p.link)}" target="_blank" rel="noopener">${GH_MARK}open source →</a>` : ""}</div>`;
   };
 
   const renderStage = (p) => {
@@ -1145,7 +1151,7 @@ function renderFinder() {
       : p.loop
         ? `<div class="finder__filmwrap">${folderIco("folder__ico finder__bigico", !!p.link, p.loop)}<button class="finder__fs" type="button" title="full screen">⤢ full screen</button></div>`
         : folderIco("folder__ico finder__bigico", !!p.link);
-    preview.innerHTML = `${head}<h3>${esc(p.name)}</h3><div class="sub">${esc(p.tag)} · ${esc(p.meta)}</div>${detail ? mediaHTML(p, "image") : mediaHTML(p)}<pre></pre>${p.demo ? `<a class="finder__demo" href="${esc(p.demo)}" target="_blank" rel="noopener">▶ watch the demo on youtube</a>` : ""}${p.link ? `<a class="finder__repo" href="${esc(p.link)}" target="_blank" rel="noopener">${GH_MARK}open source →</a>${detail ? "" : `<p class="finder__dbl">click the folder to open it, double-click for the repo</p>`}` : ""}
+    preview.innerHTML = `${head}<h3>${esc(p.name)}</h3><div class="sub">${esc(p.tag)} · ${esc(p.meta)}</div>${detail ? mediaHTML(p, "image") : mediaHTML(p)}<pre></pre>${p.demo ? `<a class="finder__demo" href="${esc(p.demo)}" target="_blank" rel="noopener">${demoLabel(p.demo)}</a>` : ""}${p.link ? `<a class="finder__repo" href="${esc(p.link)}" target="_blank" rel="noopener">${GH_MARK}open source →</a>${detail ? "" : `<p class="finder__dbl">click the folder to open it, double-click for the repo</p>`}` : ""}
       <div class="finder__kv"><span>Kind</span><span>Folder</span><span>Tags</span><span>${esc(tagKey(p))}</span><span>Where</span><span>~/ainesh/projects/${esc(p.name.toLowerCase().replace(/\s+/g, "-"))}</span></div>`;
     const fs = $(".finder__fs", preview), film = $(".folder__film", preview);
     if (fs && film) {
@@ -1169,8 +1175,9 @@ function renderFinder() {
       };
     }
     const pre = $("pre", preview);
-    if (reduced) { pre.textContent = p.body; return; }
-    for (const ch of p.body) { if (run !== typing) return; pre.append(ch); await sleep(ch === "\n" ? 36 : 5); }
+    const body = flow(p.body);
+    if (reduced) { pre.textContent = body; return; }
+    for (const ch of body) { if (run !== typing) return; pre.append(ch); await sleep(ch === "\n" ? 36 : 5); }
   };
   $$("li", subs).forEach((li) => li.addEventListener("click", () => enter(+li.dataset.sub)));
   stage.addEventListener("keydown", (e) => { if (e.key === "Escape") exit(); });
