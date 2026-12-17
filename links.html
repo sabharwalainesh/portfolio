@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ainesh sabharwal - links</title>
   <meta name="description" content="every way to reach ainesh sabharwal: email, linkedin, github, instagram." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/jersey10.ttf" as="font" crossorigin />
+  <link rel="preload" href="assets/berkeley.webp" as="image" />
   <link rel="stylesheet" href="style.css" />
   <style>
     body { text-transform: lowercase; height: auto; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; }
@@ -93,17 +92,20 @@
       .lk__ico { width: 40px; height: 40px; }
       .lk__label { font-size: 14px; }
     }
+    body { background: #211832 var(--sky) 70% center / cover fixed; }
+    .lk { padding: 24px 14px; }
+    .lk__inner { background: #1b162ef5; padding: clamp(16px, 4vw, 36px); border: 1px solid #fbd4f39c; border-radius: 16px; box-shadow: 0 20px 56px #160d2959; }
+    .lk__mark { width: 70px; height: 70px; background: none; box-shadow: none; }
+    .lk__name { text-transform: capitalize; color: #ffebd3; text-shadow: 0 3px #c97989; }
   </style>
 </head>
-<body data-theme="green">
-  <div class="dotgrid" aria-hidden="true"></div>
-  <div class="crt-scanlines" aria-hidden="true"></div>
-  <div class="crt-vignette" aria-hidden="true"></div>
+<body data-theme="sunset">
+
 
   <main class="lk">
     <div class="lk__inner">
       <header class="lk__head">
-        <div class="lk__mark" aria-hidden="true">A</div>
+        <img class="lk__mark" alt="" src="assets/icons/hero.svg">
         <h1 class="lk__name">ainesh sabharwal</h1>
         <p class="lk__role">cs <b>@ uc berkeley</b></p>
         <p class="lk__status"><i></i> looking for internships</p>
@@ -160,7 +162,7 @@
 
   <script>
     const EMAIL = "aineshsab@berkeley.edu";
-    const THEMES = ["green", "amber", "cyan", "pink"];
+    const THEMES = ["sunset", "green", "amber", "cyan", "pink"];
     const btn = document.getElementById("themeToggle");
     const label = () => { btn.textContent = THEMES[(THEMES.indexOf(document.body.dataset.theme) + 1) % THEMES.length] + "?"; };
     try { const s = localStorage.getItem("phos-theme"); if (THEMES.includes(s)) document.body.dataset.theme = s; } catch {}

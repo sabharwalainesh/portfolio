@@ -5,85 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ainesh Sabharwal - Portfolio</title>
   <meta name="description" content="Ainesh Sabharwal, CS student at UC Berkeley. Projects, research, resume and contact info, set up like an old desktop." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/jersey10.ttf" as="font" crossorigin />
+  <link rel="preload" href="assets/berkeley.webp" as="image" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body data-theme="green">
+<body data-theme="sunset">
 
-  <!-- ===== BOOT ===== -->
-  <div id="boot" class="boot">
-    <pre class="boot__log" id="bootLog"></pre>
-    <div class="boot__bar"><span id="bootBar"></span></div>
-    <p class="boot__hint">press any key to skip</p>
-  </div>
-
-  <!-- ===== GLOBAL FX ===== -->
-  <div class="crt-power" id="crtPower" aria-hidden="true"></div>
-  <div class="dotgrid" aria-hidden="true"></div>
-  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
-  <div class="crt-scanlines" aria-hidden="true"></div>
-  <div class="crt-vignette" aria-hidden="true"></div>
-  <div class="crt-flicker" aria-hidden="true"></div>
-
-  <!-- ===== MENU BAR = file path ===== -->
   <header class="menubar">
-    <span class="menubar__logo">◈</span>
-    <nav class="crumbs" aria-label="path">
-      <span>~</span><i>/</i><span>ainesh</span><i>/</i><span>portfolio</span><i>/</i><span class="crumbs__file" id="crumbFile">boot.sh</span>
-    </nav>
-    <nav class="menubar__links" aria-label="contact">
-      <a href="mailto:aineshsab@berkeley.edu" title="email">mail</a>
-      <a href="https://github.com/sabharwalainesh" target="_blank" rel="noopener" title="GitHub">gh</a>
-      <a href="https://www.linkedin.com/in/ainesh-sabharwal" target="_blank" rel="noopener" title="LinkedIn">in</a>
-      <a href="https://www.instagram.com/aineshsabharwal/" target="_blank" rel="noopener" title="Instagram">ig</a>
-      <a href="links.html" class="menubar__links-all" title="all links">links ↗</a>
+    <button class="brand" data-goto="hero"><img src="assets/icons/hero.svg" alt="">AineshOS</button>
+    <nav aria-label="Portfolio">
+      <button data-goto="about">About</button>
+      <button data-goto="projects">Projects</button>
+      <button data-goto="experience">Experience</button>
+      <button data-goto="contact">Contact</button>
+      <a href="links.html">Links ↗</a>
     </nav>
     <div class="menubar__right">
-      <button id="sfxToggle" title="toggle sound">🔇 sfx</button>
-      <button id="themeToggle" title="cycle phosphor colour">amber?</button>
-      <span class="menubar__clock" id="clock">--:--:--</span>
+      <button id="sfxToggle" aria-label="Toggle sound" title="Toggle sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="sound" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+      </button>
+      <button id="themeToggle" aria-label="Cycle color theme" title="Cycle color theme">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <time id="macClock"></time>
     </div>
-    <div class="menubar__progress" id="scrollProgress"></div>
   </header>
-
-  <nav class="mobilenav" id="mobilenav" aria-label="sections">
-    <button data-goto="hero">desktop</button>
-    <button data-goto="about">about.txt</button>
-    <button data-goto="skills">skills.sys</button>
-    <button data-goto="experience">work.mp4</button>
-    <button data-goto="projects">projects/</button>
-    <button data-goto="honors">honors.md</button>
-    <button data-goto="ask">ask.claude</button>
-    <button data-goto="contact">contact.net</button>
-  </nav>
 
   <div class="layout">
 
 
     <!-- ===== DESKTOP: fixed wallpaper, one app window at a time, Stage Manager rail ===== -->
     <main class="desktop" id="desktop">
-          <div class="desktop__wall" aria-hidden="true">
-            <div class="desktop__clouds"></div>
-            <svg class="desktop__city" viewBox="0 0 1600 300" preserveAspectRatio="none"><path d="M0 300V210h40v-60h30v60h25v-90h35v90h20V120h45v180h20v-70h30v70h25V90h40v210h30v-40h35v40h20V150h50v150h25v-100h30v100h20V70h45v230h25v-50h35v50h20V140h40v160h30v-80h35v80h20V60h50v240h25v-60h30v60h20V130h45v170h30v-40h30v40h25V100h40v200h20v-90h35v90h25V160h45v140h20v-60h30v60h30V80h40v220h25v-50h35v50h20V140h50v160h25v-90h30v90h20V110h45v190h30v-40h35v40h20V170h40v130h30V90h35v210h20V150h50v150h25v-70h30v70h20V60h45v240h30v-40h35v40h20V130h40v170h30v-80h35v80h20V170h50v130H1600z" fill="currentColor"/></svg>
-          </div>
-
-          <!-- mac menu bar -->
-          <div class="macbar">
-            <span class="macbar__apple"></span>
-            <b>finder</b><span>file</span><span>edit</span><span>view</span><span>go</span><span>window</span><span>help</span>
-            <span class="macbar__right">
-              <i title="claude">✳</i><i title="bluetooth">ᛒ</i><i title="battery">100% ▭</i><i title="wifi">📶</i>
-              <span id="macClock">Sat Sep 5  6:08 PM</span>
-            </span>
-          </div>
-
-          <!-- desktop icons -->
-          <div class="deskicons">
-            <a class="deskicon" href="Ainesh_Sabharwal_Resume.pdf" target="_blank" rel="noopener"><span class="deskicon__drive"></span>Ainesh_Sabharwal<br>Resume.pdf</a>
-            <a class="deskicon" href="links.html"><span class="deskicon__folder"></span>links</a>
-          </div>
+          <div class="desktop__wall" aria-hidden="true"></div>
+          <nav class="shortcuts" aria-label="Desktop shortcuts">
+            <a href="Ainesh_Sabharwal_Resume.pdf" target="_blank" rel="noopener"><img src="assets/icons/resume.svg" alt="">Resume.pdf</a>
+            <a href="links.html"><img src="assets/icons/links.svg" alt="">Links</a>
+          </nav>
 
           <!-- stage manager rail (left) -->
           <div class="stage" id="stage"></div>
@@ -97,20 +54,22 @@
           <div class="window window--term" data-app="shell">
             <div class="window__bar">
               <span class="tb-traffic"><i></i><i></i><i></i></span>
-              <span class="tb-title">ainesh@berkeley: ~ - zsh</span>
-              <span class="tb-actions"><i class="dot live"></i>tty1</span>
+              <span class="tb-title">ainesh@berkeley: ~</span>
             </div>
             <div class="window__body term">
-              <div class="hero__hi"><span id="heroHi"></span><i class="hero__caret" id="heroCaret"></i></div>
-              <div class="hero__banner" id="heroBanner"><pre class="hero__ascii glitchable" id="heroAscii" aria-label="AINESH"></pre></div>
-              <pre class="hero__sub" id="heroSub"></pre>
-              <div class="term__live">
-                <span class="term__prompt">visitor@phosphor:~$</span>
-                <span class="term__input" id="termInput" contenteditable="true" spellcheck="false" autocapitalize="off"></span>
-                <span class="term__caret" aria-hidden="true">▋</span>
+              <p class="command"><b>➜</b> <span>~</span> whoami</p>
+              <h1>Ainesh<br>Sabharwal</h1>
+              <p class="intro">Computer Science at <strong>UC Berkeley</strong>.<br>I build iOS apps and AI tools.</p>
+              <div class="actions">
+                <button data-goto="projects">View projects <span>↗</span></button>
+                <a href="Ainesh_Sabharwal_Resume.pdf" target="_blank" rel="noopener">Resume <span>↓</span></a>
               </div>
-              <div id="termScroll" class="term__scrollout"></div>
-              <p class="term__tip">try <code>help</code> · <code>projects</code> · <code>resume</code> · or just scroll ◀</p>
+              <div class="term__live">
+                <b>➜</b> <span>~</span>
+                <span class="term__input" id="termInput" role="textbox" aria-label="Terminal command" contenteditable="plaintext-only" spellcheck="false" autocapitalize="off"></span>
+                <span class="term__hint">Type 'help' for commands</span>
+              </div>
+              <div id="termScroll" class="term__scrollout" aria-live="polite"></div>
             </div>
           </div>
       </section>
