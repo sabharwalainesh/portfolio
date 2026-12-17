@@ -92,7 +92,9 @@
       .lk__ico { width: 40px; height: 40px; }
       .lk__label { font-size: 14px; }
     }
-    body { background: #211832 var(--sky) 70% center / cover fixed; }
+    body { background: #211832; }
+    .desktop__wall { position: fixed; }
+    .desktop__wall .sky { width: max(100%, 177.68dvh); height: max(100%, 56.28vw); left: 70%; top: 50%; transform: translate(-70%, -50%); }
     .lk { padding: 24px 14px; }
     .lk__inner { background: #1b162ef5; padding: clamp(16px, 4vw, 36px); border: 1px solid #fbd4f39c; border-radius: 16px; box-shadow: 0 20px 56px #160d2959; }
     .lk__mark { width: 70px; height: 70px; background: none; box-shadow: none; }
@@ -102,6 +104,12 @@
 <body data-theme="sunset">
 
 
+  <div class="desktop__wall" aria-hidden="true">
+            <div class="sky">
+              <div class="cloud-bank cloud-bank--west"></div>
+              <div class="cloud-bank cloud-bank--east"></div>
+            </div>
+          </div>
   <main class="lk">
     <div class="lk__inner">
       <header class="lk__head">
@@ -142,6 +150,11 @@
         </li>
       </ul>
 
+      <section class="activity" aria-label="GitHub activity">
+        <a href="https://github.com/sabharwalainesh" target="_blank" rel="noopener">GitHub activity ↗</a>
+        <p></p>
+      </section>
+
       <a class="lk__cta" href="index.html">
         <span>
           <b>the full portfolio</b>
@@ -180,5 +193,8 @@
       catch { say(EMAIL); }
     });
   </script>
+  <script src="sky.js"></script>
+  <script src="assets/activity-snapshot.js"></script>
+  <script src="activity.js"></script>
 </body>
 </html>

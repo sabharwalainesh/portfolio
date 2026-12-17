@@ -36,7 +36,12 @@
 
     <!-- ===== DESKTOP: fixed wallpaper, one app window at a time, Stage Manager rail ===== -->
     <main class="desktop" id="desktop">
-          <div class="desktop__wall" aria-hidden="true"></div>
+          <div class="desktop__wall" aria-hidden="true">
+            <div class="sky">
+              <div class="cloud-bank cloud-bank--west"></div>
+              <div class="cloud-bank cloud-bank--east"></div>
+            </div>
+          </div>
           <nav class="shortcuts" aria-label="Desktop shortcuts">
             <a href="Ainesh_Sabharwal_Resume.pdf" target="_blank" rel="noopener"><img src="assets/icons/resume.svg" alt="">Resume.pdf</a>
             <a href="links.html"><img src="assets/icons/links.svg" alt="">Links</a>
@@ -83,49 +88,23 @@
             <span class="tb-actions">read mode</span>
           </div>
           <div class="window__body about-page">
-            <div class="about-intro">
-              <div class="about-intro__copy">
-                <p class="about-greeting">Hey, I’m Ainesh.</p>
-                <h2 id="aboutHeading">CS at Berkeley.<br>Usually building something.</h2>
-                <p class="about-lede">I mostly make iOS apps and AI tools, and I try to keep the AI part running on the device when I can. Right now that means research on local laws, a notes app, and whatever the latest hackathon was.</p>
-                <div class="about-actions">
-                  <button class="about-action about-action--primary" data-about-open="projects">See my projects <span aria-hidden="true">↗</span></button>
-                  <a class="about-action" href="Ainesh_Sabharwal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-                </div>
-              </div>
-              <aside class="about-id" aria-label="Ainesh’s profile">
-                <div class="about-id__top"><span>student id, sort of</span><span aria-hidden="true">✳</span></div>
-                <div class="about-id__art" aria-hidden="true">
-                  <svg viewBox="0 0 260 160" fill="none"><path d="M30 128h200M50 140h160" stroke="currentColor" opacity=".2"/><path d="M64 24h132v94H64z" fill="#101f2a" stroke="currentColor" stroke-width="3"/><path d="M74 34h112v70H74z" fill="#07121b"/><path d="M101 89V61h7V47h21v14h7v28h-9V75h-17v14zm9-23h17V55h-17zM146 48h24v8h-17v10h17v23h-26v-8h18v-8h-16z" fill="currentColor"/><path d="M117 118v11h26v-11M102 132h56" stroke="currentColor" stroke-width="3"/><path d="M39 39v14m-7-7h14M215 80v18m-9-9h18" stroke="currentColor" stroke-width="2"/><path d="M206 24h5v5h-5zM43 100h4v4h-4z" fill="currentColor"/></svg>
-                </div>
-                <p class="about-id__name">Ainesh Sabharwal</p>
-                <p class="about-id__school">Computer science @ UC Berkeley</p>
-                <div class="about-id__route"><span>Cypress, TX</span><span aria-hidden="true">········→</span><span>Berkeley, CA</span></div>
-                <div class="about-id__footer"><span>CDSS / Class of 2029</span><span aria-hidden="true">▥ ▥ ▥</span></div>
-              </aside>
+            <div class="about-copy">
+              <h2 id="aboutHeading">hey, i’m ainesh!</h2>
+              <p>i’m an undergrad at <a href="https://berkeley.edu/" target="_blank" rel="noopener">uc berkeley</a> studying <a href="https://eecs.berkeley.edu/academics/undergraduate/cs-ba/" target="_blank" rel="noopener">computer science</a>. i like building apps and websites that solve everyday problems, usually ones i’ve run into myself.</p>
+              <p>at berkeley’s <button data-goto="experience">local laws observatory</button>, i help make city laws searchable. back in texas, i taught kids python, java, and roblox development at icode.</p>
+              <p>explore my <button data-goto="projects">projects</button>, read my <a href="Ainesh_Sabharwal_Resume.pdf" target="_blank" rel="noopener">résumé</a>, or poke around the desktop. thanks for stopping by :3</p>
             </div>
-
-            <div class="about-notes">
-              <section class="about-story">
-                <h3>Some background</h3>
-                <p>I grew up in Cypress, Texas, and went to Bridgeland High School. Most of my side projects started because I wanted an app that didn’t exist yet.</p>
-                <p>I’m a first year at Berkeley now. Outside of classes I do research with the Local Laws Observatory and go to hackathons when I can.</p>
-                <div class="about-offline"><span>Outside the editor</span><p>🧭 Eagle Scout <span aria-hidden="true">/</span> 🥋 Taekwondo black belt</p></div>
-              </section>
-              <section class="about-current">
-                <h3><span class="about-status-dot" aria-hidden="true"></span>What I’m working on</h3>
-                <button class="about-current__item" data-about-open="projects"><span class="about-current__icon" aria-hidden="true">✎</span><span><strong>Drawly</strong><span>Notes app for iPhone and Mac. Handwriting and voice transcription run on the device.</span></span><span class="about-current__arrow" aria-hidden="true">↗</span></button>
-                <button class="about-current__item" data-about-open="projects"><span class="about-current__icon" aria-hidden="true">◎</span><span><strong>SafeNight</strong><span>Hackathon app for getting a friend group home safe after a night out.</span></span><span class="about-current__arrow" aria-hidden="true">↗</span></button>
-                <button class="about-current__item" data-about-open="experience"><span class="about-current__icon" aria-hidden="true">⌕</span><span><strong>Local Laws Observatory</strong><span>Research at Berkeley. We’re trying to make U.S. local laws searchable.</span></span><span class="about-current__arrow" aria-hidden="true">↗</span></button>
-              </section>
-            </div>
-
-            <div class="about-connect"><p><span class="about-status-dot" aria-hidden="true"></span>Open to summer internships</p><a href="mailto:aineshsab@berkeley.edu">Email me <span aria-hidden="true">↗</span></a></div>
-            <details class="about-source">
-              <summary><span aria-hidden="true">&lt;/&gt;</span> Same thing, as a text file <span class="about-source__hint">about.txt</span></summary>
-              <div class="editor"><div class="editor__gutter" id="aboutGutter" aria-hidden="true"></div><pre class="editor__code" id="aboutCode"></pre></div>
-              <div class="editor__statusbar"><span>utf-8</span><span id="aboutLn">ln 1</span><span id="aboutStatus">normal</span></div>
-            </details>
+            <aside class="about-card" aria-label="Profile">
+              <img src="assets/icons/hero.svg" alt="">
+              <strong>Class of 2029</strong>
+              <span>Cypress, TX → Berkeley, CA</span>
+              <span>Eagle Scout</span>
+              <button class="about-award" data-goto="honors">1st · HackUTD SpacetimeDB</button>
+            </aside>
+            <footer class="about-connect">
+              <span>Open to summer internships</span>
+              <a href="mailto:aineshsab@berkeley.edu">Email me ↗</a>
+            </footer>
           </div>
         </div>
       </section>
@@ -136,7 +115,7 @@
           <div class="window__bar">
             <span class="tb-traffic"><i></i><i></i><i></i></span>
             <span class="tb-title">skills.sys</span>
-            <span class="tb-actions"><i class="dot live"></i>polling <span id="pollRate">1000ms</span></span>
+            <span class="tb-actions"><i class="dot live"></i>polling <span id="pollRate"></span></span>
           </div>
           <div class="window__body">
             <h2 class="decode" data-text="// mounted volumes">// mounted volumes</h2>
@@ -285,7 +264,7 @@
                 <h2 class="decode" data-text="$ cat honors.md">$ cat honors.md</h2>
                 <p class="honors__sub">awards and a couple of other things.</p>
               </div>
-              <div class="honors__ring" id="honorsRing"><span><b id="honorsCount">0</b>/6</span></div>
+              <div class="honors__ring" id="honorsRing"><span><b id="honorsCount">0</b>/<span id="honorsTotal"></span></span></div>
             </div>
             <div class="trophies" id="trophies"></div>
           </div>
@@ -352,10 +331,10 @@
           <div class="window__body">
             <pre class="net__status" id="netStatus"></pre>
             <ul class="ports" id="ports"></ul>
-            <pre class="net__ascii" aria-hidden="true">
-┌────────────────────────────┐
-│ ▚▚▚  56K MODEM  ▞▞▞  [Ω]  │
-└────────────────────────────┘</pre>
+            <section class="activity" aria-label="GitHub activity">
+              <a href="https://github.com/sabharwalainesh" target="_blank" rel="noopener">GitHub activity ↗</a>
+              <p></p>
+            </section>
           </div>
         </div>
       </section>
@@ -370,5 +349,8 @@
   </nav>
 
   <script src="script.js"></script>
+  <script src="sky.js"></script>
+  <script src="assets/activity-snapshot.js"></script>
+  <script src="activity.js"></script>
 </body>
 </html>
