@@ -21,3 +21,46 @@
     sky.append(star);
   }
 }
+
+// The time in Berkeley, wherever the visitor is.
+function berkeleyTime() {
+  const format = (options) => new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", ...options });
+  const [hour, minute] = format({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).split(":").map(Number);
+  return { hour, minute, label: format({ hour: "numeric", minute: "2-digit" }) };
+}
+
+// The Campanile's clock is painted at two o'clock. Cover those hands with
+// ones that keep time, on the same pixel grid as the artwork.
+{
+  const size = 27, middle = 13;
+  const clock = document.createElement("canvas");
+  clock.className = "clock";
+  clock.width = clock.height = size;
+  clock.setAttribute("aria-hidden", "true");
+  document.querySelector(".sky").append(clock);
+  const g = clock.getContext("2d");
+  const hand = (turn, length) => {
+    for (let r = 0; r <= length; r += .5) {
+      g.fillRect(Math.round(middle + Math.sin(turn * Math.PI * 2) * r) - .5, Math.round(middle - Math.cos(turn * Math.PI * 2) * r) - .5, 2, 2);
+    }
+  };
+  const paint = () => {
+    const { hour, minute } = berkeleyTime();
+    g.clearRect(0, 0, size, size);
+    g.fillStyle = "#fbdd72";
+    g.beginPath(); g.arc(size / 2, size / 2, 13, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#2a1429";
+    hand(minute / 60, 11.5);
+    hand((hour % 12 + minute / 60) / 12, 7);
+    g.fillRect(middle - 1, middle - 1, 3, 3);
+  };
+  paint();
+  setInterval(paint, 10000);
+}
+
+// Shown at night only, a few seconds out of every cycle.
+{
+  const meteor = document.createElement("i");
+  meteor.className = "meteor";
+  document.querySelector(".sky").append(meteor);
+}

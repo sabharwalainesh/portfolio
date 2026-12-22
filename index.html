@@ -4,12 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ainesh Sabharwal - Portfolio</title>
-  <meta name="description" content="Ainesh Sabharwal, CS student at UC Berkeley. Projects, research, resume and contact info, set up like an old desktop." />
+  <meta name="description" content="Ainesh Sabharwal, CS student at UC Berkeley. Projects, research and contact info, set up like an old desktop." />
   <link rel="preload" href="assets/fonts/jersey10.ttf" as="font" crossorigin />
-  <link rel="preload" href="assets/berkeley.webp" as="image" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261221" />
 </head>
 <body data-theme="sunset">
+  <script>
+    // No saved theme yet: show the sky Berkeley has right now.
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("phos-theme"); } catch {}
+      if (!["sunset", "night", "green", "amber", "cyan", "pink"].includes(theme)) {
+        const hour = +new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" });
+        theme = hour >= 20 || hour < 6 ? "night" : "sunset";
+      }
+      document.body.dataset.theme = theme;
+    })();
+  </script>
 
   <header class="menubar">
     <button class="brand" data-goto="hero"><img src="assets/icons/hero.svg" alt="">AineshOS</button>
@@ -18,9 +29,11 @@
       <button data-goto="projects">Projects</button>
       <button data-goto="experience">Experience</button>
       <button data-goto="contact">Contact</button>
-      <a href="links.html">Links ↗</a>
     </nav>
     <div class="menubar__right">
+      <button id="searchToggle" aria-label="Search" title="Search (⌘K or Ctrl K)">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+      </button>
       <button id="sfxToggle" aria-label="Toggle sound" title="Toggle sound" aria-pressed="false">
         <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="sound" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
       </button>
@@ -36,15 +49,17 @@
 
     <!-- ===== DESKTOP: fixed wallpaper, one app window at a time, Stage Manager rail ===== -->
     <main class="desktop" id="desktop">
-          <div class="desktop__wall" aria-hidden="true">
+          <div class="desktop__wall">
             <div class="sky">
               <div class="cloud-bank cloud-bank--west"></div>
               <div class="cloud-bank cloud-bank--east"></div>
+              <div class="belfry"><i id="belfry"></i></div>
+              <button class="tower" id="tower" aria-label="Ring the Campanile bells"></button>
+              <p class="tower__note" id="towerNote" role="status"></p>
             </div>
           </div>
           <nav class="shortcuts" aria-label="Desktop shortcuts">
-            <a href="Ainesh_Sabharwal_Resume.pdf" target="_blank" rel="noopener"><img src="assets/icons/resume.svg" alt="">Resume.pdf</a>
-            <a href="links.html"><img src="assets/icons/links.svg" alt="">Links</a>
+            <button id="gameShortcut"><img src="assets/icons/game.svg" alt="">Late to 61A</button>
           </nav>
 
           <!-- stage manager rail (left) -->
@@ -67,7 +82,6 @@
               <p class="intro">Computer Science at <strong>UC Berkeley</strong>.<br>I build iOS apps and AI tools.</p>
               <div class="actions">
                 <button data-goto="projects">View projects <span>↗</span></button>
-                <a href="Ainesh_Sabharwal_Resume.pdf" target="_blank" rel="noopener">Resume <span>↓</span></a>
               </div>
               <div class="term__live">
                 <b>➜</b> <span>~</span>
@@ -92,7 +106,7 @@
               <h2 id="aboutHeading">hey, i’m ainesh!</h2>
               <p>i’m an undergrad at <a href="https://berkeley.edu/" target="_blank" rel="noopener">uc berkeley</a> studying <a href="https://eecs.berkeley.edu/academics/undergraduate/cs-ba/" target="_blank" rel="noopener">computer science</a>. i like building apps and websites that solve everyday problems, usually ones i’ve run into myself.</p>
               <p>at berkeley’s <button data-goto="experience">local laws observatory</button>, i help make city laws searchable. back in texas, i taught kids python, java, and roblox development at icode.</p>
-              <p>explore my <button data-goto="projects">projects</button>, read my <a href="Ainesh_Sabharwal_Resume.pdf" target="_blank" rel="noopener">résumé</a>, or poke around the desktop. thanks for stopping by :3</p>
+              <p>explore my <button data-goto="projects">projects</button> or poke around the desktop. thanks for stopping by :3</p>
             </div>
             <aside class="about-card" aria-label="Profile">
               <img src="assets/icons/hero.svg" alt="">
@@ -291,7 +305,6 @@
               </ul>
               <div class="chat__h">more</div>
               <ul class="chat__list">
-                <li class="chat__proj" data-ask="resume">resume</li>
                 <li class="chat__proj" data-ask="how do I contact him?">contact</li>
               </ul>
             </aside>
@@ -308,7 +321,6 @@
                 <button data-ask="what's his experience?">experience</button>
                 <button data-ask="what has he won?">honors</button>
                 <button data-ask="how do I contact him?">contact</button>
-                <button data-ask="resume">resume</button>
               </div>
               <form class="chat__composer" id="chatForm">
                 <input id="chatInput" type="text" placeholder="ask me anything about ainesh…" autocomplete="off" />
@@ -348,8 +360,39 @@
     <div class="dock__inner" id="dockInner"></div>
   </nav>
 
-  <script src="script.js"></script>
-  <script src="sky.js"></script>
+  <!-- ===== SEARCH ===== -->
+  <dialog class="pop search" id="search" aria-label="Search">
+    <div class="search__box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+      <input id="searchInput" type="text" role="combobox" aria-expanded="true" aria-controls="searchList" aria-label="Search the site" placeholder="Search projects, work, contact" autocomplete="off" spellcheck="false">
+      <button data-close>Close</button>
+    </div>
+    <ul id="searchList" role="listbox" aria-label="Results"></ul>
+    <p class="search__none" id="searchNone" hidden>Nothing matches that. Try a project name or a language.</p>
+  </dialog>
+
+  <!-- ===== GAME ===== -->
+  <dialog class="pop game" id="game" aria-labelledby="gameBar">
+    <div class="game__bar">
+      <strong id="gameBar">Late to 61A</strong>
+      <span>Score <b id="gameScore">0</b></span>
+      <span>Best <b id="gameBest">0</b></span>
+      <button data-close>Close</button>
+    </div>
+    <div class="game__view">
+      <canvas id="gameCanvas" width="360" height="180" tabindex="-1" aria-label="A bear running past the Campanile"></canvas>
+      <p class="game__toast" id="gameToast" role="status"></p>
+      <div class="game__panel" id="gamePanel">
+        <h2 id="gameTitle"></h2>
+        <p id="gameText"></p>
+        <button id="gameGo"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="sky.js?v=20261221"></script>
+  <script src="script.js?v=20261221d"></script>
+  <script src="extras.js?v=20261221c"></script>
   <script src="assets/activity-snapshot.js"></script>
   <script src="activity.js"></script>
 </body>

@@ -7,7 +7,6 @@ const DATA = {
   name: "ainesh sabharwal",
   role: "cs @ uc berkeley",
   tagline: "cs student at berkeley. i make ios apps and ai tools,\nand do research on making local laws searchable.",
-  resumeFile: "Ainesh_Sabharwal_Resume.pdf",
 
   skills: [
     { g: "lang",  pct: 92, v: "python · java · typescript · sql · swift" },
@@ -38,7 +37,11 @@ const DATA = {
         langs: [["typescript", 92], ["css", 5], ["javascript", 1], ["swift", 1], ["other", 1]], stats: [["language", "typescript"], ["tests", "160+"], ["last push", "nov 2026"]] },
       body: "an app for getting a friend group home safe after a night out. you start\na group for the night, choose who can see your location, pick a driver,\nand check in when you're home.\n\nif someone reports a concern, or a friend stops responding, an nvidia\nnemotron agent figures out what to do next: call a buddy through an\nelevenlabs voice agent, try the backup buddy, look up a ride. it never\ncontacts real emergency services.\n\nthe whole backend is spacetimedb, with a react web app on top. two-person\nteam, i wrote most of the commits.",
       link: "https://github.com/sabharwalainesh/SafeNight",
-      demo: "https://safenight-liart.vercel.app" },
+      demo: "https://safenight-liart.vercel.app",
+      loop: "assets/media/safenight-loop.mp4",
+      media: [
+        { type: "video", src: "assets/media/safenight.mp4", poster: "assets/media/safenight.jpg", cap: "alex reports a concern about sam, sam gets told not to drive, maya helps. three phones running in demo mode, so the people and the agent's messages are simulated" },
+      ] },
     { name: "supertutor", tag: "typescript · mcp", meta: "mtc x grammarly hackathon",
       body: "ai tutor that looks at your own work before it helps. you import an\nassignment from canvas, write code, math or an essay in the editor, and ask\nthe tutor in superhuman go.\n\nit asks you a question first to see where you're stuck, and it won't just\ngive you the answer. there are nine mcp tools, and each student's data is\nlocked to them with hashed tokens they can revoke.\n\nbuilt over a weekend with two teammates. i did the shared types, auth,\nthe server and the mcp connection.",
       link: "https://github.com/sabharwalainesh/SuperTutor",
@@ -66,11 +69,19 @@ const DATA = {
     { name: "huddlehub", tag: "typescript", meta: "2nd in state, fbla 2026",
       look: { tree: ["src/", "  components/", "  pages/", "  contexts/", "  integrations/", "  test/", "scripts/", "README.md"],
         langs: [["typescript", 95], ["plpgsql", 2], ["javascript", 1], ["css", 1]], stats: [["language", "typescript"], ["source", "892 kb"], ["last push", "oct 2026"]] },
-      body: "site for finding, reviewing and saving local businesses. owners get a\ndashboard to edit their listing and see their traffic.\n\nmade for fbla coding & programming. took 2nd in texas.", link: "https://github.com/sabharwalainesh/huddle" },
+      body: "site for finding, reviewing and saving local businesses. owners get a\ndashboard to edit their listing and see their traffic.\n\nmade for fbla coding & programming. took 2nd in texas.", link: "https://github.com/sabharwalainesh/huddle",
+      loop: "assets/media/huddlehub-loop.mp4",
+      media: [
+        { type: "video", src: "assets/media/huddlehub.mp4", poster: "assets/media/huddlehub.jpg", cap: "searching, saving a place, writing a review, then the owner dashboard. running locally with sample businesses" },
+      ] },
     { name: "bridgeland arena hub", tag: "typescript", meta: "3rd, fbla nationals",
       look: { tree: ["src/", "  components/", "  pages/", "  hooks/", "  integrations/", "supabase/", "  migrations/", "README.md"],
         langs: [["typescript", 97], ["plpgsql", 2], ["css", 1]], stats: [["language", "typescript"], ["source", "560 kb"], ["last push", "aug 2026"]] },
-      body: "ticketing site for the venue at bridgeland: 2d and 3d seat maps, pricing\nby section, paypal checkout and admin tools for running events.\n\ntook 3rd in website design at fbla nationals in 2025.", link: "https://github.com/sabharwalainesh/bridgeland-arena-hub" },
+      body: "ticketing site for the venue at bridgeland: 2d and 3d seat maps, pricing\nby section, paypal checkout and admin tools for running events.\n\ntook 3rd in website design at fbla nationals in 2025.", link: "https://github.com/sabharwalainesh/bridgeland-arena-hub",
+      loop: "assets/media/arena-hub-loop.mp4",
+      media: [
+        { type: "video", src: "assets/media/arena-hub.mp4", poster: "assets/media/arena-hub.jpg", cap: "picking an event, choosing seats on the map and getting to checkout. running locally with sample events" },
+      ] },
     { name: "aqg rag pipeline", tag: "python · rag", meta: "algoverse research",
       look: { tree: ["Automated_Question_Generation.ipynb", "data.json", "generated_mcq_questions_with_topics_no_dupes.json", "requirements.txt", "CITATION.cff", "README.md"],
         langs: [["jupyter notebook", 100]], stats: [["language", "python"], ["source", "23 kb"], ["last push", "aug 2026"]] },
@@ -100,7 +111,6 @@ const DATA = {
     github: "https://github.com/sabharwalainesh",
     linkedin: "https://www.linkedin.com/in/ainesh-sabharwal",
     instagram: "https://www.instagram.com/aineshsabharwal/",
-    phone: "832-302-6497",
   },
 
 
@@ -181,6 +191,17 @@ const SFX = (() => {
       setTimeout(() => noise(0.3, 0.15, 4000), 480);
     },
     glitch: () => noise(0.08, 0.25, 6000),
+    bell:   () => {  // a bronze bell: a few partials that are slightly out of tune, high ones fading first
+      if (!enabled) return; ensure();
+      const t = ctx.currentTime;
+      [[.5, .5, 3.4], [1, .6, 2.6], [1.19, .36, 2], [1.5, .22, 1.6], [2, .3, 1.3], [2.74, .14, .8], [4.1, .08, .4]].forEach(([ratio, peak, d]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 392 * ratio;
+        env(g, t, 0.004, d, peak);
+        o.connect(g); g.connect(master);
+        o.start(t); o.stop(t + d + 0.1);
+      });
+    },
     err:    () => { blip(160, 0.14, "sawtooth", 0.45); },
     hum(onoff) {
       if (!ctx) return;
@@ -250,10 +271,12 @@ function shell() {
   <span class="k">projects</span>   things I've shipped
   <span class="k">honors</span>     awards
   <span class="k">contact</span>    reach me
-  <span class="k">resume</span>     open the PDF
   <span class="k">ask</span>        chat with a Claude about me
-  <span class="k">links</span>      all my links (one page)
-  <span class="k">theme</span>      cycle phosphor colour
+  <span class="k">play</span>       late to 61a, a small game
+  <span class="k">bells</span>      ring the campanile
+  <span class="k">night</span>      moon out (<span class="k">sunset</span> to undo)
+  <span class="k">theme</span>      next colour theme
+  <span class="k">search</span>     find anything (or press ⌘K)
   <span class="k">clear</span>      wipe screen`,
     about: () => { goto("about"); return "opening about.txt ..."; },
     skills: () => { goto("skills"); return DATA.skills.map((s) => `${s.g.padEnd(6)} ${"█".repeat(Math.round(s.pct / 6))} ${s.pct}%`).join("\n"); },
@@ -262,12 +285,16 @@ function shell() {
     projects: () => { goto("projects"); return DATA.projects.map((p) => `▤ ${p.name}  (${p.tag})`).join("\n"); },
     honors: () => { goto("honors"); return DATA.honors.map((h) => `★ ${h.b}, ${h.s}`).join("\n"); },
     contact: () => { goto("contact"); return `mail   ${DATA.contact.email}\ngithub ${DATA.contact.github}`; },
-    links: () => { location.href = "links.html"; return "opening links.html ..."; },
     ask: () => { goto("ask"); return "opening ask.claude ..."; },
-    resume: () => { window.open(DATA.resumeFile, "_blank"); return "opening " + DATA.resumeFile + " ..."; },
-    theme: () => { cycleTheme(); return "phosphor recalibrated."; },
+    theme: () => { cycleTheme(); return "changing colours ..."; },
+    night: () => { setTheme("night"); return "good night, berkeley."; },
+    sunset: () => { setTheme("sunset"); return "back to golden hour."; },
+    play: () => { game.open(); return "opening late to 61a ..."; },
+    game: () => cmds.play(),
+    bells: () => { tower.ring(); return "ringing the hour ..."; },
+    search: () => { search.open(); return "opening search ..."; },
     whoami: () => `${DATA.name}, ${DATA.role}`,
-    ls: () => "about.txt  skills.sys  work.mp4  projects/  honors.md  ask.claude  contact.net  resume.pdf",
+    ls: () => "about.txt  skills.sys  work.mp4  projects/  honors.md  ask.claude  contact.net",
     sudo: () => "nice try.",
     clear: () => "\x00CLEAR",
   };
@@ -785,7 +812,7 @@ async function stageSwap(card) {
   curCard.classList.add("is-landing");
   stage.classList.add("is-open");
   target.classList.add("is-on");
-  $(".shortcuts").inert = target.id !== "hero";
+  $(".shortcuts").inert = $("#tower").inert = target.id !== "hero";
   syncDock(target.id);
 
   // Use layout offsets so the rail's rotation and hover effects never
@@ -857,15 +884,12 @@ function chatAnswer(q) {
       `email, <a href="mailto:${c.email}">${c.email}</a>`,
       `linkedin, <a href="${c.linkedin}" target="_blank" rel="noopener">${c.linkedin.replace("https://www.", "")}</a>`,
       `github, <a href="${c.github}" target="_blank" rel="noopener">${c.github.replace("https://", "")}</a>`,
-      `instagram, <a href="${c.instagram}" target="_blank" rel="noopener">${c.instagram.replace("https://www.", "").replace(/\/$/, "")}</a>`,
-      `everything on one page, <a href="links.html">links.html</a>`]);
-  if (/resume|cv/.test(t))
-    return `<p>here's the pdf: <a href="${DATA.resumeFile}" target="_blank" rel="noopener">${DATA.resumeFile} ↗</a></p>`;
+      `instagram, <a href="${c.instagram}" target="_blank" rel="noopener">${c.instagram.replace("https://www.", "").replace(/\/$/, "")}</a>`]);
   if (/who|about|ainesh|yourself|intro|school|berkeley/.test(t))
     return `<p>ainesh is a computer science student at <b>uc berkeley</b> (college of computing, data science & society, class of 2029). before that he was in cypress, tx, where he finished high school second in a class of 921.</p><p>${esc(DATA.tagline)}</p><p>he's currently <b>looking for summer internships</b>.</p>`;
   if (/hi|hello|hey|yo\b/.test(t))
     return `<p>hey. i'm a small claude that only knows about ainesh. ask about his <b>projects</b>, <b>skills</b>, <b>experience</b>, <b>honors</b>, or how to <b>reach him</b>.</p>`;
-  return `<p>i only know about ainesh. try his <b>projects</b>, <b>skills</b>, <b>experience</b>, <b>honors</b>, <b>resume</b>, or how to <b>reach him</b>.</p>`;
+  return `<p>i only know about ainesh. try his <b>projects</b>, <b>skills</b>, <b>experience</b>, <b>honors</b>, or how to <b>reach him</b>.</p>`;
 }
 let chatBusy = false;
 async function chatSend(q) {
@@ -897,7 +921,7 @@ function renderChat() {
   $("#chatScroll").innerHTML = `<div class="chat__msgs" id="chatMsgs"></div>`;
   $("#chatForm").addEventListener("submit", (e) => { e.preventDefault(); const i = $("#chatInput"); const q = i.value; i.value = ""; chatSend(q); });
   $$("[data-ask]").forEach((li) => li.addEventListener("click", () => { $("#chatInput").value = ""; chatSend(li.dataset.ask); }));
-  $("#chatShare").addEventListener("click", () => location.href = "links.html");
+  $("#chatShare").addEventListener("click", () => goto("contact"));
   $("#chatNew")?.addEventListener("click", () => { $("#chatMsgs").innerHTML = ""; chatSend("hi"); });
 }
 let chatStarted = false;
@@ -1176,6 +1200,7 @@ function renderFinder() {
   }));
   $("#finderShare").addEventListener("click", () => { const p = P[sel]; if (p && p.link) window.open(p.link, "_blank", "noopener"); });
   status.textContent = `${P.length} items · click a folder to open it`;
+  window.__openProject = enter;
   return () => open(0);
 }
 
@@ -1216,7 +1241,7 @@ async function runNet() {
   if (!fast) SFX.dial();
   for (const l of [
     "$ ./connect --host ainesh",
-    "dialing " + c.phone.replace(/-/g, " ") + " ...",
+    "dialing ...",
     "handshake ... negotiating ... 56000 bps",
     "CONNECTED. fastest response: email.",
   ]) { if (fast) s.append(l + "\n"); else await typeInto(s, l + "\n", 11); }
@@ -1227,8 +1252,6 @@ async function runNet() {
     ["github", c.github, c.github.replace("https://", "")],
     ["linkedin", c.linkedin, c.linkedin.replace("https://www.", "")],
     ["instagram", c.instagram, c.instagram.replace("https://www.", "").replace(/\/$/, "")],
-    ["resume", DATA.resumeFile, DATA.resumeFile],
-    ["links", "links.html", "all links → links.html"],
   ];
   $("#ports").innerHTML = rows.map(([k, href, label], i) =>
     `<li style="--i:${i}"><a href="${esc(href)}"${href.startsWith("mailto") ? "" : ' target="_blank" rel="noopener"'}><span class="jack"></span><span class="pk">${k}</span>${esc(label)}</a></li>`).join("");
@@ -1260,7 +1283,7 @@ function activate(screen, sliding = false) {
   $$(".screen").forEach((s) => s.classList.toggle("is-on", s === screen));
   const id = screen.id;
   currentApp = screen;
-  $(".shortcuts").inert = id !== "hero";
+  $(".shortcuts").inert = $("#tower").inert = id !== "hero";
   syncDock(id);
   if (sliding) monitor.stop();
   else syncGraph();
@@ -1372,15 +1395,31 @@ function screenSwitcher() {
 /* ============================================================
    THEME
    ============================================================ */
-const THEMES = ["sunset", "green", "amber", "cyan", "pink"];
-function cycleTheme() {
-  const next = THEMES[(THEMES.indexOf(document.body.dataset.theme) + 1) % THEMES.length];
-  document.body.dataset.theme = next;
+const THEMES = ["sunset", "night", "green", "amber", "cyan", "pink"];
+let wantedTheme = document.body.dataset.theme;
+async function setTheme(next) {
+  if (next === wantedTheme) return;
+  wantedTheme = next;
   try { localStorage.setItem("phos-theme", next); } catch {}
+  // have the wallpaper ready first, so the switch never shows an empty sky
+  const sky = new Image();
+  sky.src = next === "night" ? "assets/berkeley-night.webp" : "assets/berkeley.webp";
+  await sky.decode().catch(() => {});
+  if (next !== wantedTheme) return;
+  const apply = () => { document.body.dataset.theme = next; };
+  if (reduced || !document.startViewTransition || document.hidden) return apply();
+  // the new sky opens outward from the sun, which is also where the moon sits
+  const wall = $(".sky").getBoundingClientRect();
+  const x = wall.left + wall.width * .652, y = wall.top + wall.height * .512;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const change = document.startViewTransition(apply);
+  change.ready.then(() => document.documentElement.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+    { duration: 750, easing: "cubic-bezier(.45,.05,.3,1)", pseudoElement: "::view-transition-new(root)" }
+  )).catch(() => {});
 }
+function cycleTheme() { setTheme(THEMES[(THEMES.indexOf(wantedTheme) + 1) % THEMES.length]); }
 function initTheme() {
-  let saved; try { saved = localStorage.getItem("phos-theme"); } catch {}
-  if (saved && THEMES.includes(saved)) document.body.dataset.theme = saved;
   $("#themeToggle").addEventListener("click", cycleTheme);
 }
 

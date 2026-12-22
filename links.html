@@ -7,7 +7,7 @@
   <meta name="description" content="every way to reach ainesh sabharwal: email, linkedin, github, instagram." />
   <link rel="preload" href="assets/fonts/jersey10.ttf" as="font" crossorigin />
   <link rel="preload" href="assets/berkeley.webp" as="image" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261221" />
   <style>
     body { text-transform: lowercase; height: auto; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; }
 
@@ -102,6 +102,18 @@
   </style>
 </head>
 <body data-theme="sunset">
+  <script>
+    // No saved theme yet: show the sky Berkeley has right now.
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("phos-theme"); } catch {}
+      if (!["sunset", "night", "green", "amber", "cyan", "pink"].includes(theme)) {
+        const hour = +new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" });
+        theme = hour >= 20 || hour < 6 ? "night" : "sunset";
+      }
+      document.body.dataset.theme = theme;
+    })();
+  </script>
 
 
   <div class="desktop__wall" aria-hidden="true">
@@ -175,10 +187,9 @@
 
   <script>
     const EMAIL = "aineshsab@berkeley.edu";
-    const THEMES = ["sunset", "green", "amber", "cyan", "pink"];
+    const THEMES = ["sunset", "night", "green", "amber", "cyan", "pink"];
     const btn = document.getElementById("themeToggle");
     const label = () => { btn.textContent = THEMES[(THEMES.indexOf(document.body.dataset.theme) + 1) % THEMES.length] + "?"; };
-    try { const s = localStorage.getItem("phos-theme"); if (THEMES.includes(s)) document.body.dataset.theme = s; } catch {}
     label();
     btn.addEventListener("click", () => {
       const next = THEMES[(THEMES.indexOf(document.body.dataset.theme) + 1) % THEMES.length];
@@ -193,7 +204,7 @@
       catch { say(EMAIL); }
     });
   </script>
-  <script src="sky.js"></script>
+  <script src="sky.js?v=20261221"></script>
   <script src="assets/activity-snapshot.js"></script>
   <script src="activity.js"></script>
 </body>
