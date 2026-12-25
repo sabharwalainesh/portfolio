@@ -243,6 +243,41 @@ async function typeInto(el, text, speed = 16, alive = () => true) {
     await sleep(ch === "\n" ? speed * 5 : speed + Math.random() * speed);
   }
 }
+// Types the about text out on every visit. The words stay in place, see-through,
+// until the caret reaches them, so nothing on the page shifts while it runs.
+let stopAbout = () => {};
+function typeAbout() {
+  stopAbout();
+  if (reduced) return;
+  const copy = $(".about-copy"), caret = document.createElement("i"), parts = [];
+  caret.className = "about-caret";
+  const walk = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) if (walk.currentNode.data.trim()) parts.push(walk.currentNode);
+  const rest = parts.map((node) => {
+    const span = document.createElement("span");
+    span.className = "untyped"; span.textContent = node.data;
+    node.data = ""; node.after(span);
+    return span;
+  });
+  let k = 0, timer;
+  stopAbout = () => {
+    clearTimeout(timer); caret.remove();
+    rest.forEach((span, i) => { parts[i].data += span.textContent; span.remove(); });
+    copy.removeEventListener("click", stopAbout);
+    stopAbout = () => {};
+  };
+  copy.addEventListener("click", stopAbout);               // impatient? click to skip
+  const tick = () => {
+    if (k === rest.length || document.hidden || currentApp?.id !== "about") return stopAbout();
+    const text = rest[k].firstChild, ch = text.data[0];
+    if (!parts[k].data) parts[k].after(caret);
+    parts[k].appendData(ch); text.deleteData(0, 1);
+    const heading = rest[k].closest("h2");
+    if (!text.length) k++;
+    timer = setTimeout(tick, (heading ? 45 : 18) + Math.random() * 18 + (/[.,!]/.test(ch) ? 140 : 0));
+  };
+  timer = setTimeout(tick, 350);
+}
 async function decodeTo(el) {
   const final = el.dataset.text || el.textContent;
   if (reduced) { el.textContent = final; return; }
@@ -336,8 +371,8 @@ function renderMeters() {
   $("#meters").innerHTML = DATA.skills.map((s, i) => `
     <div class="meter" style="--i:${i}">
       <span class="meter__label">${esc(s.g)}</span>
+      <ul class="meter__val">${s.v.split(" · ").map((v) => `<li>${esc(v)}</li>`).join("")}</ul>
       <div class="meter__track"><span class="meter__fill" style="--pct:${s.pct}%"></span></div>
-      <span class="meter__val">${esc(s.v)}</span>
     </div>`).join("");
 }
 function syncGraph() {
@@ -1294,6 +1329,8 @@ function activate(screen, sliding = false) {
     button.setAttribute("aria-current", button.dataset.goto === id ? "page" : "false");
   });
   if (lastScreen && lastScreen !== screen) { SFX.whoosh(); SFX.open(); }
+  if (id === "about" && lastScreen !== screen) typeAbout();
+  else if (id !== "about") stopAbout();
   lastScreen = screen;
 
   if (!started[id]) {
