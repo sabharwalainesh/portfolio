@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>project demo - ainesh sabharwal</title>
+  <meta name="description" content="demo videos of ainesh sabharwal's projects." />
+  <link rel="icon" href="assets/icons/video.svg" />
+  <link rel="preload" href="assets/fonts/jersey10.ttf" as="font" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20261226" />
+  <style>
+    body { height: auto; min-height: 100dvh; overflow: auto; text-transform: none; }
+    .watch { position: relative; z-index: 2; min-height: 100dvh; display: grid; place-content: center; padding: 24px; }
+    /* as wide as fits while the whole player stays on screen */
+    .watch__win { width: min(1280px, 100vw - 48px, (100dvh - 230px) * 1.6); min-width: min(320px, 100vw - 24px); background: #1a162c; border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 56px #0008; }
+    .watch__bar { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: var(--panel-bar); border-bottom: 1px solid var(--edge); }
+    .watch__bar h1 { font: 24px/1 var(--font-display); color: var(--phos-bright); }
+    .watch__bar a { margin-left: auto; font-size: 14px; }
+    .watch video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #000; }
+    .watch__info { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 32px; padding: 14px 16px 16px; color: var(--ink); font-size: 15px; line-height: 1.5; }
+    .watch__info p { max-width: 68ch; }
+    .watch__info a { flex-shrink: 0; }
+    .watch a { border: 0; color: var(--phos); text-decoration: underline dotted; text-underline-offset: 3px; }
+    .watch a:hover { color: var(--phos-bright); text-decoration-style: solid; }
+    @media (max-width: 720px) {
+      .watch { padding: 12px; }
+      .watch__win { width: calc(100vw - 24px); }
+      .watch__info { flex-direction: column; }
+    }
+  </style>
+</head>
+<body data-theme="sunset">
+  <script>
+    // Same rule as the home page: saved theme, or the sky Berkeley has right now.
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("phos-theme"); } catch {}
+      if (!["sunset", "night", "green", "amber", "cyan", "pink"].includes(theme)) {
+        const hour = +new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" });
+        theme = hour >= 20 || hour < 6 ? "night" : "sunset";
+      }
+      document.body.dataset.theme = theme;
+    })();
+  </script>
+  <div class="desktop__wall" aria-hidden="true"><div class="sky"></div></div>
+  <main class="watch">
+    <div class="watch__win">
+      <header class="watch__bar"><h1 id="name">no video here</h1><a href="./#projects">portfolio</a></header>
+      <video id="film" controls muted playsinline preload="metadata" hidden></video>
+      <div class="watch__info"><p id="cap">that link doesn’t match any of my demos. they’re all in the projects folder.</p><a id="code" target="_blank" rel="noopener" hidden>code on github</a></div>
+    </div>
+  </main>
+  <script src="clips.js?v=20261226"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("v");
+    if (Object.hasOwn(CLIPS, id)) {
+      const clip = CLIPS[id], film = document.getElementById("film"), code = document.getElementById("code");
+      document.title = `${clip.name} demo - ainesh sabharwal`;
+      document.getElementById("name").textContent = clip.name;
+      document.getElementById("cap").textContent = clip.cap;
+      code.href = clip.link; code.hidden = false;
+      film.poster = `assets/media/${id}.jpg`; film.src = `assets/media/${id}.mp4`; film.hidden = false;
+      // space plays and pauses without having to click the video first
+      addEventListener("keydown", (e) => {
+        if (e.key !== " " || e.target !== document.body) return;
+        e.preventDefault();
+        film.paused ? film.play() : film.pause();
+      });
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) film.play().catch(() => {});
+    }
+  </script>
+</body>
+</html>

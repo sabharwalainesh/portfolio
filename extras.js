@@ -168,7 +168,7 @@ const game = (() => {
   const panel = $("#gamePanel"), title = $("#gameTitle"), text = $("#gameText"), go = $("#gameGo");
   const scoreEl = $("#gameScore"), bestEl = $("#gameBest"), toast = $("#gameToast");
 
-  const INK = { k: "#1d1430", b: "#a9673a", t: "#e8b98a", n: "#1d1430", w: "#fff5dd", y: "#ffc94d", u: "#1f5fae", r: "#c4623c", c: "#f0b27d" };
+  const INK = { k: "#1d1430", b: "#a9673a", t: "#e8b98a", n: "#1d1430", w: "#fff5dd", y: "#ffc94d", u: "#1f5fae", r: "#c4623c", c: "#f0b27d", g: "#8d93b8", s: "#cdd1ea" };
   const sprite = (rows) => {
     const s = document.createElement("canvas");
     s.width = Math.max(...rows.map((r) => r.length)); s.height = rows.length;
@@ -198,6 +198,21 @@ const game = (() => {
     sprite([...BODY, "......kbbbbbbk......", ".......kbbkbbk......", ".......kkk.kkk......"]),
     sprite([...BODY, "....kbbbkkkbbbk.....", "...kbbk.....kkk.....", "...kkk.............."]),
   ];
+  const LOW = [
+    "......kkkkk.............",
+    ".....kuuuuuk...kk...kk..",
+    "....kuyyyuuyk.kbbkkkbbk.",
+    "...kkuyyyuuybkkbbbbbbbk.",
+    "..kbbkuuuuuybbbbbbbwkbk.",
+    ".kbbbbkkkkkybbbbbbbkkbtk",
+    ".kbbbbbbbbbbbbbbbbbbttnk",
+    ".kbbbbbbbbbbbbbbbbbtttk.",
+    "..kkbbbbkkkkkbbbbkkkkk..",
+  ];
+  const lowBear = [
+    sprite([...LOW, "...kbbkk.....kkbbk......", "...kkk.........kkk......"]),
+    sprite([...LOW, "....kkbbk...kbbkk.......", "......kkk...kkk........."]),
+  ];
   const things = {
     squirrel: { why: "You tripped over a squirrel.", img: sprite([
       "..kkkk.........", ".krccrk...k.k..", "krccccrk.krkrk.", "krcckcrk.krrrrk", "krckkccrkrrrkrk", "krccrkrkkrrrrrk",
@@ -210,6 +225,25 @@ const game = (() => {
       "kkkkkkkkkkkkkkk", "kwwwwwwwwwwwwwk", "kwuuuuuwwyyyywk", "kwuuuuuwwyyyywk", "kwuuuuuwwwwwwwk", "kwwwwwwwwrrrrwk",
       "kwrrrrrwwrrrrwk", "kwrrrrrwwrrrrwk", "kwwwwwwwwwwwwwk", "kkkkkkkkkkkkkkk", "..kk.......kk..", "..kk.......kk..", ".kk.........kk.", ".kk.........kk."]) },
     frisbee: { why: "You jumped into a frisbee.", air: 35, img: sprite(["...kkkkkkk...", ".kkyyyyyyykk.", "kyywwwwwwyyyk", ".kkkkkkkkkkk."]) },
+    // these two hang at head height, so the bear has to duck
+    banner: { why: "You ran into a low banner.", air: 13, still: true, img: sprite([...Array(GROUND - 13 - 52).fill("....k.........k...."),
+      "kkkkkkkkkkkkkkkkkkk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk",
+      "kuuuuuuuuuuuuuuuuuk", "kuuuuuuyyyyyuuuuuuk", "kuuuuuuyyuuuuuuuuuk", "kuuuuuuyyuuuuuuuuuk",
+      "kuuuuuuyyyyyuuuuuuk", "kuuuuuuyyuyyuuuuuuk", "kuuuuuuyyuyyuuuuuuk", "kuuuuuuyyyyyuuuuuuk",
+      "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk",
+      "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuyyuuuuuuuk", "kuuuuuuuyyyuuuuuuuk", "kuuuuuuuuyyuuuuuuuk",
+      "kuuuuuuuuyyuuuuuuuk", "kuuuuuuuuyyuuuuuuuk", "kuuuuuuuuyyuuuuuuuk", "kuuuuuuuyyyyuuuuuuk",
+      "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk",
+      "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuyyyuuuuuuuk", "kuuuuuuyyuyyuuuuuuk", "kuuuuuuyyuyyuuuuuuk",
+      "kuuuuuuyyyyyuuuuuuk", "kuuuuuuyyuyyuuuuuuk", "kuuuuuuyyuyyuuuuuuk", "kuuuuuuyyuyyuuuuuuk",
+      "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk",
+      "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk",
+      "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk",
+      "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kuuuuuuuuuuuuuuuuuk", "kkkkkkkkkkkkkkkkkkk"]) },
+    pigeon: { why: "A low pigeon got you.", air: 14, img: sprite([
+      ".......kkk.....", "......kggk.....", ".kkk.kggk......", "kkwgkgggk...kk.", "yyggkggggk.kssk", ".kggggggggkssk.", "..ksssssssskk..", "...kkkkkkkk....", "..............."]),
+      flap: sprite([
+      ".kkk...........", "kkwgk..........", "yyggkkkkkk..kk.", "kggggggggk.kssk", ".kssgkggkgkssk.", ".kkssskggkskk..", "...kkkkkggk....", "........kgk....", ".........k....."]) },
     coffee: { bonus: 25, air: 34, img: sprite([".kkkkkkk.", "kwwwwwwwk", ".kkkkkkk.", ".kwwwwwk.", ".krrrrrk.", ".krrrrrk.", ".krrrrrk.", "..kwwwk..", "..kkkkk.."]) },
   };
 
@@ -231,7 +265,7 @@ const game = (() => {
   }
 
   let state = "ready", raf = 0, last = 0, bank = 0;
-  let speed, dist, bonus, y, vy, holding, buffered, frame, stuff, nextAt, made;
+  let speed, dist, bonus, y, vy, holding, ducking = false, buffered, frame, stuff, nextAt, made;
   let best = 0;
   try { best = +localStorage.getItem("late-best") || 0; } catch {}
 
@@ -248,13 +282,15 @@ const game = (() => {
 
   function spawn() {
     const s = score(), pool = ["squirrel", "squirrel", "scooter", "board"];
+    if (s > 60) pool.push("banner");
+    if (s > 130) pool.push("pigeon");
     if (s > 220) pool.push("frisbee", "board");
     const kind = pool[Math.random() * pool.length | 0];
     const add = (k, dx = 0) => stuff.push({ k, x: W + 10 + dx, ...things[k] });
     add(kind);
     if (kind === "squirrel" && s > 350 && Math.random() < .4) add("squirrel", 17);
-    // coffee sits at jump height over something worth jumping, never over a frisbee
-    if (kind !== "frisbee" && Math.random() < .35) add("coffee", 3);
+    // coffee sits at jump height over something worth jumping, never by something in the air
+    if (!things[kind].air && Math.random() < .35) add("coffee", 3);
     nextAt = dist + speed * (41 + Math.random() * (44 - Math.min(20, s / 60))) + 14;
   }
 
@@ -263,9 +299,10 @@ const game = (() => {
     speed = Math.min(7.6, speed + .0015);
     dist += speed;
     if (buffered) buffered--;
-    if (y === 0 && buffered) { vy = 5.5; buffered = 0; SFX.hover(); }
+    if (y === 0 && buffered && !ducking) { vy = 5.5; buffered = 0; SFX.hover(); }
     if (vy || y) {
       if (!holding && vy > 2.4) vy = 2.4;             // a short press is a short hop
+      if (ducking) vy = Math.min(vy, 0) - .6;         // ducking in the air drops the bear fast
       y += vy; vy -= .31;
       if (y <= 0) { y = 0; vy = 0; }
     }
@@ -273,9 +310,9 @@ const game = (() => {
     for (const o of stuff) {
       o.x -= speed + (o.k === "frisbee" ? .7 : 0);
       const top = GROUND - (o.air || 0) - o.img.height, bottom = top + o.img.height;
-      const bx = 43, by = GROUND - y - 16;            // hit boxes are a little smaller than the art
+      const bx = 43, tall = ducking && y === 0 ? 10 : 16, by = GROUND - y - tall;            // hit boxes are a little smaller than the art
       const pad = o.bonus ? -2 : 3;
-      if (o.x + pad < bx + 13 && o.x + o.img.width - pad > bx && top + pad < by + 16 && bottom > by) {
+      if (o.x + pad < bx + 13 && o.x + o.img.width - pad > bx && top + pad < by + tall && bottom > by) {
         if (!o.bonus) return over(o.why);
         bonus += o.bonus; o.x = -99; SFX.ding(); say("+25");
       }
@@ -306,10 +343,11 @@ const game = (() => {
       ctx.fillRect(x, GROUND + 1, 1, 9);
       ctx.fillRect(x + 20, GROUND + 11, 1, H);
     }
-    for (const o of stuff) ctx.drawImage(o.img, Math.round(o.x), GROUND - (o.air || 0) - o.img.height + (o.air ? Math.round(Math.sin(frame / 9) * 1.5) : 0));
+    for (const o of stuff) ctx.drawImage(o.flap && frame % 20 < 10 ? o.flap : o.img, Math.round(o.x), GROUND - (o.air || 0) - o.img.height + (o.air && !o.still ? Math.round(Math.sin(frame / 9) * 1.5) : 0));
     const pose = y > 0 ? 2 : state === "run" ? [0, 1, 2, 1][Math.floor(dist / 13) % 4] : 1;
     ctx.fillStyle = "#1a102b66"; ctx.fillRect(43, GROUND, 15, 2);
-    ctx.drawImage(bear[pose], 40, Math.round(GROUND - y) - 18);
+    if (ducking && y === 0) ctx.drawImage(lowBear[Math.floor(dist / 13) % 2], 38, GROUND - 11);
+    else ctx.drawImage(bear[pose], 40, Math.round(GROUND - y) - 18);
     scoreEl.textContent = score();
     bestEl.textContent = best;
   }
@@ -344,7 +382,7 @@ const game = (() => {
   }
   const pause = () => {
     if (state !== "run") return;
-    state = "paused"; cancelAnimationFrame(raf);
+    state = "paused"; ducking = false; cancelAnimationFrame(raf);
     show("Paused", "Class can wait a minute.", "Keep going");
   };
   const act = () => {
@@ -354,24 +392,32 @@ const game = (() => {
     } else if (state !== "run" && performance.now() - endedAt > 350) start();   // ignore the jump you died on
   };
   const jump = () => { holding = true; buffered = 7; };
+  const JUMP = [" ", "ArrowUp", "w"], DUCK = ["ArrowDown", "s"];
 
   go.addEventListener("click", act);
   dialog.addEventListener("keydown", (e) => {
     if (e.key === "p" && !e.repeat) return state === "run" ? pause() : state === "paused" && act();
-    if (![" ", "ArrowUp", "w"].includes(e.key) || state !== "run") return;
+    if (state !== "run" || ![...JUMP, ...DUCK].includes(e.key)) return;
     e.preventDefault();
-    if (!e.repeat) jump();
+    if (DUCK.includes(e.key)) ducking = true;
+    else if (!e.repeat) jump();
   });
   dialog.addEventListener("keyup", (e) => {
-    if (![" ", "ArrowUp", "w"].includes(e.key)) return;
+    if (DUCK.includes(e.key)) ducking = false;
+    if (!JUMP.includes(e.key)) return;
     if (state === "run") e.preventDefault();
     holding = false;
   });
   canvas.addEventListener("pointerdown", (e) => { if (state === "run") { e.preventDefault(); jump(); } });
+  // on a phone, ducking is a button under the game
+  const duckBtn = $("#gameDuck");
+  duckBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); duckBtn.setPointerCapture(e.pointerId); if (state === "run") ducking = true; });
+  duckBtn.addEventListener("lostpointercapture", () => { ducking = false; });
+  duckBtn.addEventListener("contextmenu", (e) => e.preventDefault());
   for (const type of ["pointerup", "pointercancel"]) addEventListener(type, () => { holding = false; });
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
   addEventListener("blur", pause);
-  dialog.addEventListener("close", () => { cancelAnimationFrame(raf); state = "ready"; });
+  dialog.addEventListener("close", () => { cancelAnimationFrame(raf); state = "ready"; ducking = false; });
   wirePopup(dialog);
 
   function open() {
@@ -381,7 +427,7 @@ const game = (() => {
     loadScene();
     draw();
     const touch = matchMedia("(pointer: coarse)").matches;
-    show("Late to 61A", `Get the bear to class. ${touch ? "Tap" : "Press space or click"} to jump, hold to jump higher. Coffee is worth 25.`, "Start running");
+    show("Late to 61A", `Get the bear to class. ${touch ? "Tap to jump and hold the button below to duck." : "Press space to jump and hold the down arrow to duck."} Hold a jump to go higher. Coffee is worth 25.`, "Start running");
   }
   $("#gameShortcut").addEventListener("click", open);
   return { open };

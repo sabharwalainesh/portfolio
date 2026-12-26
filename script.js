@@ -33,63 +33,34 @@ const DATA = {
 
   projects: [
     { name: "safenight", tag: "typescript · agents", meta: "hackathon, nov 2026",
-      look: { tree: ["spacetimedb/", "web/", "mobile/", "bridge/", "docs/", "scripts/", "spacetime.json", "README.md"],
-        langs: [["typescript", 92], ["css", 5], ["javascript", 1], ["swift", 1], ["other", 1]], stats: [["language", "typescript"], ["tests", "160+"], ["last push", "nov 2026"]] },
       body: "an app for getting a friend group home safe after a night out. you start\na group for the night, choose who can see your location, pick a driver,\nand check in when you're home.\n\nif someone reports a concern, or a friend stops responding, an nvidia\nnemotron agent figures out what to do next: call a buddy through an\nelevenlabs voice agent, try the backup buddy, look up a ride. it never\ncontacts real emergency services.\n\nthe whole backend is spacetimedb, with a react web app on top. two-person\nteam, i wrote most of the commits.",
       link: "https://github.com/sabharwalainesh/SafeNight",
       demo: "https://safenight-liart.vercel.app",
-      loop: "assets/media/safenight-loop.mp4",
-      media: [
-        { type: "video", src: "assets/media/safenight.mp4", poster: "assets/media/safenight.jpg", cap: "alex reports a concern about sam, sam gets told not to drive, maya helps. three phones running in demo mode, so the people and the agent's messages are simulated" },
-      ] },
+      clip: "safenight" },
     { name: "supertutor", tag: "typescript · mcp", meta: "mtc x grammarly hackathon",
       body: "ai tutor that looks at your own work before it helps. you import an\nassignment from canvas, write code, math or an essay in the editor, and ask\nthe tutor in superhuman go.\n\nit asks you a question first to see where you're stuck, and it won't just\ngive you the answer. there are nine mcp tools, and each student's data is\nlocked to them with hashed tokens they can revoke.\n\nbuilt over a weekend with two teammates. i did the shared types, auth,\nthe server and the mcp connection.",
       link: "https://github.com/sabharwalainesh/SuperTutor",
       demo: "https://www.youtube.com/watch?v=K8NShsITw6s",
-      loop: "assets/media/supertutor-loop.mp4",
-      media: [
-        { type: "video", src: "assets/media/supertutor.mp4", poster: "assets/media/supertutor.jpg", cap: "the full walkthrough: assignment import, the workspace, and the tutor answering in go" },
-        { type: "image", src: "assets/media/supertutor-editor.png", cap: "the editor the tutor reads from" },
-      ] },
+      clip: "supertutor",
+      shot: "assets/media/supertutor-editor.png" },
     { name: "age estimator", tag: "python · vision", meta: "oct 2026 - present",
       body: "guesses how old someone looks in a photo or video, and whether they're\nprobably under 18. it chains three models: yunet finds the face, a yolov8\nclassifier gives a spread of likely ages, and a body model takes over when\nthe face is too small.\n\nyou can't really tell a 17 year old from a 19 year old by their face, so\nit gives a range and says \"uncertain\" when it should.\n\ntrained on 100k+ images. error for 16-17 year olds went from 6.85 to 4.01\nyears, it catches 84.5% of minors with a 1.3% false flag rate, and\naveraging six views stopped mirrored images from flipping the result.",
       link: "https://github.com/sabharwalainesh/age-estimator",
-      loop: "assets/media/age-estimator-loop.mp4",
-      media: [
-        { type: "video", src: "assets/media/age-estimator.mp4", poster: "assets/media/age-estimator.jpg", cap: "running a face through the pipeline: verdict, estimated age and the 80% range" },
-      ] },
+      clip: "age-estimator" },
     { name: "drawly", tag: "swift / swiftui", meta: "iphone & mac",
-      look: { tree: ["DrawlyiOS/", "DrawlyMacOS/", "Packages/", "  DrawlyCore/", "Drawly.xcodeproj", "project.yml", "README.md"],
-        langs: [["swift", 100]], stats: [["language", "swift"], ["source", "142 kb"], ["last push", "jul 2026"]] },
       body: "notes app for iphone and mac. notes and sketches sync between your\ndevices directly over peer-to-peer, with icloud as a backup.\n\nhandwriting recognition, voice transcription and summaries run on the\ndevice. it also scans documents, and sketches export as svg.", link: "https://github.com/sabharwalainesh/drawly" },
     { name: "apathyai", tag: "python · contributor", meta: "jun - aug 2026",
-      look: { tree: ["backend/", "desktop/", "  src/", "  src-tauri/", "research/", "memory/", "HOW-IT-WORKS.md", "README.md"],
-        langs: [["python", 74], ["typescript", 10], ["css", 8], ["html", 5], ["rust", 4]], stats: [["language", "python + rust"], ["source", "254 kb"], ["last push", "jul 2026"]] },
       body: "desktop assistant that runs on local models, so your screen never gets\nsent anywhere. it reads what's on screen to summarize long documents and\nfill in spreadsheets and forms.\n\nco-built with one other person. i added the auth, rate limiting, and\nhiding sensitive info in what it captures.", link: "https://github.com/qurashisohaib/ApathyAI" },
     { name: "huddlehub", tag: "typescript", meta: "2nd in state, fbla 2026",
-      look: { tree: ["src/", "  components/", "  pages/", "  contexts/", "  integrations/", "  test/", "scripts/", "README.md"],
-        langs: [["typescript", 95], ["plpgsql", 2], ["javascript", 1], ["css", 1]], stats: [["language", "typescript"], ["source", "892 kb"], ["last push", "oct 2026"]] },
       body: "site for finding, reviewing and saving local businesses. owners get a\ndashboard to edit their listing and see their traffic.\n\nmade for fbla coding & programming. took 2nd in texas.", link: "https://github.com/sabharwalainesh/huddle",
-      loop: "assets/media/huddlehub-loop.mp4",
-      media: [
-        { type: "video", src: "assets/media/huddlehub.mp4", poster: "assets/media/huddlehub.jpg", cap: "searching, saving a place, writing a review, then the owner dashboard. running locally with sample businesses" },
-      ] },
+      clip: "huddlehub" },
     { name: "bridgeland arena hub", tag: "typescript", meta: "3rd, fbla nationals",
-      look: { tree: ["src/", "  components/", "  pages/", "  hooks/", "  integrations/", "supabase/", "  migrations/", "README.md"],
-        langs: [["typescript", 97], ["plpgsql", 2], ["css", 1]], stats: [["language", "typescript"], ["source", "560 kb"], ["last push", "aug 2026"]] },
       body: "ticketing site for the venue at bridgeland: 2d and 3d seat maps, pricing\nby section, paypal checkout and admin tools for running events.\n\ntook 3rd in website design at fbla nationals in 2025.", link: "https://github.com/sabharwalainesh/bridgeland-arena-hub",
-      loop: "assets/media/arena-hub-loop.mp4",
-      media: [
-        { type: "video", src: "assets/media/arena-hub.mp4", poster: "assets/media/arena-hub.jpg", cap: "picking an event, choosing seats on the map and getting to checkout. running locally with sample events" },
-      ] },
+      clip: "arena-hub" },
     { name: "aqg rag pipeline", tag: "python · rag", meta: "algoverse research",
-      look: { tree: ["Automated_Question_Generation.ipynb", "data.json", "generated_mcq_questions_with_topics_no_dupes.json", "requirements.txt", "CITATION.cff", "README.md"],
-        langs: [["jupyter notebook", 100]], stats: [["language", "python"], ["source", "23 kb"], ["last push", "aug 2026"]] },
       body: "retrieval-augmented pipeline that writes multiple choice questions from\nopenstax textbook chapters: chunk the chapter, embed it into chroma, pull\nthe top passages for a topic and generate a grounded question with\ndistractors, an answer and a rationale.\n\ni wanted to see how far retrieval gets you without fine-tuning. swap the\ntextbook and you get questions on a new subject. generation works, but i\nnever finished the bloom's taxonomy grading step.",
       link: "https://github.com/sabharwalainesh/AQG-RAG-Pipeline" },
     { name: "ds&a labs", tag: "java", meta: "github.com/sabharwalainesh",
-      look: { tree: ["Greedy-Huffman/", "  HuffmanCompressor.java", "20questions/", "  QuestionsGame.java", "guitarHero/", "  RingBuffer.java", "imageEnhancerLab/", "  ImageEnhancerwithUndoandRedo.java"],
-        langs: [["java", 100]], stats: [["repos", "4"], ["language", "java"], ["last push", "jul 2026"]] },
       body: "java projects from my data structures class:\n\nhuffman compressor that builds a code tree and writes the output as bits.\n20 questions on a binary tree that learns new answers as you play.\nguitar string synthesis (karplus-strong) on a ring buffer.\nimage editor with filters and undo/redo using stacks.",
       link: "https://github.com/sabharwalainesh" },
   ],
@@ -616,14 +587,6 @@ function syncMedia() {
       else vhsPaint();
     }, 200);
   }
-  const projects = currentApp?.id === "projects" && !document.hidden;
-  for (const video of $$("#projects video")) {
-    if (!projects || reduced) {
-      if (!video.paused) video.pause();
-    } else if (video.matches(".folder__film, .fstage__film") && video.muted && video.loop) {
-      video.play().catch(() => {});
-    }
-  }
 }
 document.addEventListener("visibilitychange", syncMedia);
 function vhsSetPlaying(on) {
@@ -900,7 +863,6 @@ async function stageSwap(card) {
    ============================================================ */
 // bodies are written with hard wraps; join single newlines so the text reflows to the pane
 const flow = (t) => t.replace(/(?<!\n)\n(?!\n)/g, " ");
-const demoLabel = (u) => /youtu\.?be/.test(u) ? "▶ watch the demo on youtube" : "↗ try it live";
 function chatAnswer(q) {
   const t = q.toLowerCase(), c = DATA.contact;
   const li = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
@@ -972,32 +934,25 @@ async function startChat() {
 const TAG_COLORS = { swift: "#ff8f5a", typescript: "#5fb0ff", python: "#ffd75a", java: "#ff6b6b", default: "#b58cff" };
 const tagKey = (p) => (p.tag.split(/[\s/·]+/)[0] || "").toLowerCase();
 function renderFinder() {
-  const grid = $("#finderGrid"), preview = $("#finderPreview"), status = $("#finderCount");
+  const grid = $("#finderGrid"), stage = $("#finderStage"), subs = $("#finderSubs"), subsHost = $(".finder__subs-host");
+  const status = $("#finderCount"), title = $("#finderTitle"), search = $("#finderSearch"), finder = grid.closest(".finder");
   const P = DATA.projects;
-  let sel = -1, tagFilter = null, query = "";
+  let opened = -1, tagFilter = null, query = "";
 
-  const GH_MARK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.5 9.5 0 0 1 12 6.8c.85 0 1.71.12 2.51.35 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>`;
-  // linked folders wear a small github badge, so "double-click me" is discoverable
-  const folderIco = (cls = "folder__ico", linked = false, loop = "") =>
-    `<div class="${cls}${loop ? " has-film" : ""}"><i></i>${loop ? `<video class="folder__film" src="${esc(loop)}" ${reduced ? "controls" : currentApp?.id === "projects" ? "autoplay" : ""} loop muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>` : ""}${linked ? `<span class="folder__badge" title="double-click to open on github">${GH_MARK}</span>` : ""}</div>`;
-  // a project can carry screenshots and demo clips; videos stay unloaded until clicked
-  const mediaHTML = (p, only) => {
-    const list = (p.media || []).filter((m) => !only || m.type === only);
-    return !list.length ? "" : `<div class="finder__media">${list.map((m) => m.type === "video"
-    ? `<figure class="finder__shot"><video src="${esc(m.src)}" poster="${esc(m.poster || "")}" preload="none" controls muted loop playsinline></video><figcaption>${esc(m.cap)}</figcaption></figure>`
-    : `<figure class="finder__shot"><img src="${esc(m.src)}" alt="${esc(m.cap)}" loading="lazy" /><figcaption>${esc(m.cap)}</figcaption></figure>`).join("")}</div>`;
-  };
-
+  const newTab = `target="_blank" rel="noopener"`;
+  const watchURL = (p) => `watch.html?v=${p.clip}`;      // each demo plays in a tab of its own
   grid.innerHTML = P.map((p, i) => `
-    <button class="folder${p.link ? " has-repo" : ""}" data-i="${i}" style="--i:${i}"${p.link ? ` data-link="${esc(p.link)}" title="double-click to open on github"` : ""}>
-      ${folderIco("folder__ico", !!p.link, p.loop)}
-      <div class="folder__name">${esc(p.name)}</div>
-      <div class="folder__tag">${p.media && p.media.length ? "▶ " : ""}${esc(p.tag)}</div>
-    </button>`).join("");
-
+    <div class="folder" data-i="${i}">
+      <button class="folder__open" type="button">
+        <span class="folder__ico"><i></i></span>
+        <span class="folder__name">${esc(p.name)}</span>
+        <span class="folder__tag">${esc(p.tag)}</span>
+      </button>
+      ${p.clip ? `<a class="folder__play" href="${watchURL(p)}" ${newTab} title="watch the demo" aria-label="watch the ${esc(p.name)} demo in a new tab"><img src="assets/icons/video.svg" alt=""></a>` : ""}
+    </div>`).join("");
+  subs.innerHTML = P.map((p, i) => `<li data-sub="${i}">${esc(p.name)}</li>`).join("");
   // sidebar tags = unique first word of each project tag
-  const tags = [...new Set(P.map(tagKey))];
-  $("#finderTags").innerHTML = tags.map((t) =>
+  $("#finderTags").innerHTML = [...new Set(P.map(tagKey))].map((t) =>
     `<li data-tag="${esc(t)}" style="--tc:${TAG_COLORS[t] || TAG_COLORS.default}"><i></i>${esc(t)}</li>`).join("");
 
   const visible = () => P.map((p, i) => i).filter((i) =>
@@ -1006,237 +961,62 @@ function renderFinder() {
   const applyFilter = () => {
     const v = visible();
     $$(".folder", grid).forEach((f) => f.classList.toggle("is-hidden", !v.includes(+f.dataset.i)));
-    status.textContent = `${v.length} of ${P.length} items` + (sel >= 0 && v.includes(sel) ? ", 1 selected" : "");
     $$("#finderTags li").forEach((li) => li.classList.toggle("cur", li.dataset.tag === tagFilter));
-    if (v.length && !v.includes(sel)) open(v[0]);
+    status.textContent = v.length === P.length ? `${P.length} projects` : `${v.length} of ${P.length} projects`;
   };
 
-  let typing = 0;
-  // a project can be browsed as a folder grid, or opened: the clip takes over the
-  // grid pane and the notes stay beside it, the way a finder window drills in
-  const stage = $("#finderStage"), subs = $("#finderSubs"), subsHost = $(".finder__subs-host");
-  const finder = grid.closest(".finder");
-  let detail = false;
-
-  subs.innerHTML = P.map((p, i) =>
-    `<li data-sub="${i}" style="--i:${i}"><span class="finder__subico">${p.loop ? "▶" : "▸"}</span>${esc(p.name)}</li>`).join("");
-
-  /* ---- opening animation -------------------------------------------------
-     the folder flies into the slot the clip lands in, the rest of the grid
-     scatters, and the sidebar drops the sibling list in behind it ---------- */
-  const EASE = "cubic-bezier(.22,.9,.26,1)";
-  let seq = 0;                                        // cancels a half-finished transition
-
-  const fly = (folder, target, reverse) => {
-    const icon = folder && $(".folder__ico", folder);
-    if (reduced || !icon || !target || !icon.animate) return;
-    const a = icon.getBoundingClientRect(), b = target.getBoundingClientRect();
-    if (!a.width || !b.width) return;
-    const ghost = icon.cloneNode(true);
-    ghost.classList.add("folder__ghost");
-    Object.assign(ghost.style, { position: "fixed", left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px`, margin: "0", zIndex: "9999", pointerEvents: "none", transformOrigin: "0 0" });
-    document.body.append(ghost);
-    const grow = { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width}, ${b.height / a.height})` };
-    const sit = { transform: "translate(0,0) scale(1,1)" };
-    const anim = ghost.animate(
-      reverse ? [{ ...grow, opacity: .9 }, { ...sit, opacity: 0 }]
-              : [{ ...sit, opacity: 1 }, { ...grow, opacity: 0 }],
-      { duration: reverse ? 320 : 380, easing: EASE, fill: "both" });
-    if (anim.finished) anim.finished.then(() => ghost.remove(), () => ghost.remove());
-    else setTimeout(() => ghost.remove(), 420);
-  };
-
-  const scatter = (out) => {
-    if (reduced || !grid.animate) return;
-    const cards = $$(".folder", grid).filter((f) => !f.classList.contains("is-hidden"));
-    cards.forEach((f, k) => f.animate(
-      out ? [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(14px) scale(.9)" }]
-          : [{ opacity: 0, transform: "translateY(14px) scale(.94)" }, { opacity: 1, transform: "none" }],
-      { duration: out ? 230 : 300, delay: k * 18, easing: EASE, fill: "both" }));
-  };
-
-  // projects with no recording get a quick look at the repo instead: what is in it,
-  // and what it is written in, straight from github
-  const lookHTML = (p) => `<div class="look">
-      <div class="look__pane look__tree">
-        <div class="look__h">~/ainesh/projects/${esc(p.name.toLowerCase().replace(/\s+/g, "-"))}</div>
-        <ul>${p.look.tree.map((f) => {
-          const depth = (f.match(/^\s*/) || [""])[0].length / 2, n = f.trim(), dir = n.endsWith("/");
-          return `<li style="--d:${depth}"><i>${dir ? "▸" : "·"}</i>${esc(dir ? n.slice(0, -1) : n)}</li>`;
-        }).join("")}</ul>
-      </div>
-      <div class="look__pane">
-        <div class="look__h">written in</div>
-        <ul class="look__langs">${p.look.langs.map(([n, pct], i) =>
-          `<li style="--i:${i}"><span>${esc(n)}</span><b>${pct}%</b><i style="--w:${pct}%"></i></li>`).join("")}</ul>
-        <div class="look__h look__h--2">at a glance</div>
-        <dl class="look__stats">${p.look.stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      </div>
-    </div>`;
-
-  const stageHTML = (p) => {
-    const vid = (p.media || []).find((m) => m.type === "video");
-    const shot = (p.media || []).find((m) => m.type === "image");
-    const art = vid
-      ? `<video class="fstage__film" src="${esc(vid.src)}" poster="${esc(vid.poster || "")}" ${reduced ? "" : "autoplay"} loop muted playsinline controls preload="metadata"></video>`
-      : shot ? `<img class="fstage__film" src="${esc(shot.src)}" alt="${esc(shot.cap)}" />`
-      : p.look ? lookHTML(p)
-      : `<div class="fstage__empty">${folderIco("folder__ico finder__bigico", !!p.link)}<p>no clip for this one yet</p></div>`;
-    const cap = vid ? vid.cap : shot ? shot.cap : p.look ? "no recording of this one, so here is what is actually in the repo" : "";
-    return `<div class="fstage__head">
-        <button class="fstage__back" type="button">‹ projects</button>
-        <span class="fstage__name">${esc(p.name)}</span>
-        <span class="fstage__meta">${esc(p.tag)} · ${esc(p.meta)}</span>
-      </div>
-      <div class="fstage__art">${art}${vid ? `<button class="fstage__fs" type="button" title="full screen">⤢ full screen</button>` : ""}</div>
-      ${cap ? `<p class="fstage__cap">${esc(cap)}</p>` : ""}
-      <div class="fstage__links">${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${demoLabel(p.demo)}</a>` : ""}${p.link ? `<a class="finder__repo" href="${esc(p.link)}" target="_blank" rel="noopener">${GH_MARK}open source →</a>` : ""}</div>`;
-  };
-
-  const renderStage = (p) => {
-    stage.innerHTML = stageHTML(p);
-    $(".fstage__back", stage).addEventListener("click", exit);
-    const film = $("video.fstage__film", stage), fsBtn = $(".fstage__fs", stage);
-    if (film && fsBtn) fsBtn.addEventListener("click", () => {
-      film.muted = false; film.loop = false;
-      (film.requestFullscreen || film.webkitEnterFullscreen || film.webkitRequestFullscreen).call(film);
-      film.play().catch(() => {});
-    });
-    if (film) film.addEventListener("dblclick", () => fsBtn && fsBtn.click());
-  };
+  const file = (icon, name, note, href) =>
+    `<a class="file" href="${esc(href)}" ${newTab}><img src="assets/icons/${icon}.svg" alt=""><span>${name}</span><small>${note}</small></a>`;
+  const filesHTML = (p) => [
+    p.clip && file("video", "demo video", CLIPS[p.clip].length, watchURL(p)),
+    p.shot && file("image", "screenshot", "the editor", p.shot),
+    p.demo && (/youtu\.?be/.test(p.demo) ? file("web", "youtube", "same demo", p.demo) : file("web", "live site", "try it", p.demo)),
+    p.link && file("code", "code", "github", p.link),
+  ].filter(Boolean).join("");
 
   function enter(i) {
-    const run = ++seq, was = detail, folder = $(`.folder[data-i="${i}"]`, grid);
-    detail = true;
+    const p = P[i];
+    opened = i;
     finder.classList.add("is-detail");
-    subsHost.hidden = false;
-    stage.hidden = false;
-    renderStage(P[i]);
+    grid.hidden = true; stage.hidden = false; subsHost.hidden = false;
+    stage.innerHTML = `<button class="fstage__back" type="button">‹ all projects</button>
+      <h3>${esc(p.name)}</h3>
+      <p class="fstage__meta">${esc(p.tag)} · ${esc(p.meta)}</p>
+      <div class="fstage__files">${filesHTML(p)}</div>
+      <div class="fstage__body">${flow(p.body).split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join("")}</div>`;
+    stage.scrollTop = 0;
+    $(".fstage__back", stage).addEventListener("click", exit);
+    stage.classList.remove("is-arriving"); void stage.offsetWidth; stage.classList.add("is-arriving");
     $$("li", subs).forEach((li) => li.classList.toggle("cur", +li.dataset.sub === i));
-    $("#finderTitle").textContent = `projects / ${P[i].name}`;
-    open(i);
-    if (!was) {                                        // coming from the grid: fly the folder in
-      scatter(true);
-      fly(folder, $(".fstage__art", stage) || stage, false);
-      stage.classList.add("is-arriving");
-      setTimeout(() => { if (run === seq) { grid.hidden = true; stage.classList.remove("is-arriving"); } }, 420);
-    } else {                                            // switching projects: just cut to the new one
-      stage.classList.remove("is-arriving"); void stage.offsetWidth; stage.classList.add("is-arriving");
-      setTimeout(() => { if (run === seq) stage.classList.remove("is-arriving"); }, 420);
-    }
+    title.textContent = `projects / ${p.name}`;
+    status.textContent = `${i + 1} of ${P.length} projects`;
   }
   function exit() {
-    if (!detail) return;
-    const run = ++seq, folder = $(`.folder[data-i="${sel}"]`, grid);
-    detail = false;
+    if (opened < 0) return;
+    const from = opened, hadFocus = stage.contains(document.activeElement);
+    opened = -1;
     finder.classList.remove("is-detail");
-    grid.hidden = false;
-    subsHost.hidden = true;
-    stage.classList.add("is-leaving");
-    scatter(false);
-    fly(folder, $(".fstage__art", stage) || stage, true);
-    $("#finderTitle").textContent = "projects";
-    if (sel >= 0) open(sel);
-    setTimeout(() => {
-      if (run !== seq) return;
-      stage.hidden = true; stage.classList.remove("is-leaving");
-      stage.innerHTML = "";                             // stops the clip, frees the decoder
-    }, reduced ? 0 : 280);
+    stage.hidden = true; stage.innerHTML = ""; grid.hidden = false; subsHost.hidden = true;
+    title.textContent = "projects";
+    applyFilter();
+    if (hadFocus) $(`.folder[data-i="${from}"] .folder__open`, grid).focus();
   }
-
-  const open = async (i) => {
-    const p = P[i]; sel = i;
-    $$(".folder", grid).forEach((f) => f.classList.toggle("is-sel", +f.dataset.i === i));
-    $$("li", subs).forEach((li) => li.classList.toggle("cur", detail && +li.dataset.sub === i));
-    status.textContent = `${visible().length} of ${P.length} items, 1 selected`;
-    const run = ++typing;
-    // while a project is open the stage carries the clip, so the notes pane is only notes
-    const head = detail
-      ? ""
-      : p.loop
-        ? `<div class="finder__filmwrap">${folderIco("folder__ico finder__bigico", !!p.link, p.loop)}<button class="finder__fs" type="button" title="full screen">⤢ full screen</button></div>`
-        : folderIco("folder__ico finder__bigico", !!p.link);
-    preview.innerHTML = `${head}<h3>${esc(p.name)}</h3><div class="sub">${esc(p.tag)} · ${esc(p.meta)}</div>${detail ? mediaHTML(p, "image") : mediaHTML(p)}<pre></pre>${p.demo ? `<a class="finder__demo" href="${esc(p.demo)}" target="_blank" rel="noopener">${demoLabel(p.demo)}</a>` : ""}${p.link ? `<a class="finder__repo" href="${esc(p.link)}" target="_blank" rel="noopener">${GH_MARK}open source →</a>${detail ? "" : `<p class="finder__dbl">click the folder to open it, double-click for the repo</p>`}` : ""}
-      <div class="finder__kv"><span>Kind</span><span>Folder</span><span>Tags</span><span>${esc(tagKey(p))}</span><span>Where</span><span>~/ainesh/projects/${esc(p.name.toLowerCase().replace(/\s+/g, "-"))}</span></div>`;
-    const fs = $(".finder__fs", preview), film = $(".folder__film", preview);
-    if (fs && film) {
-      const full = (p.media || []).find((m) => m.type === "video");
-      const goFull = () => {
-        // show the full-resolution cut full screen, with sound and controls, then put the loop back
-        if (full && film.dataset.src !== full.src) { film.dataset.src = full.src; film.src = full.src; }
-        film.muted = false; film.controls = true; film.loop = false; film.currentTime = 0;
-        document.addEventListener("fullscreenchange", restore);
-        (film.requestFullscreen || film.webkitEnterFullscreen || film.webkitRequestFullscreen).call(film);
-        film.play().catch(() => {});
-      };
-      fs.addEventListener("click", goFull);
-      film.addEventListener("dblclick", goFull);
-      const restore = () => {
-        if (document.fullscreenElement) return;
-        document.removeEventListener("fullscreenchange", restore);
-        film.controls = !!reduced; film.muted = true; film.loop = true;
-        if (film.src !== new URL(p.loop, location.href).href) { film.src = p.loop; delete film.dataset.src; }
-        if (!reduced) film.play().catch(() => {});
-      };
-    }
-    const pre = $("pre", preview);
-    const body = flow(p.body);
-    if (reduced) { pre.textContent = body; return; }
-    const start = performance.now();
-    const reveal = now => {
-      if (run !== typing) return;
-      const count = currentApp?.id === "projects" ? Math.ceil((now - start) / 5) : body.length;
-      pre.textContent = body.slice(0, Math.max(0, count));
-      if (count < body.length) requestAnimationFrame(reveal);
-    };
-    requestAnimationFrame(reveal);
-  };
-  $$("li", subs).forEach((li) => li.addEventListener("click", () => enter(+li.dataset.sub)));
-  stage.addEventListener("keydown", (e) => { if (e.key === "Escape") exit(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && detail && !document.fullscreenElement) exit(); });
-
   const step = (d) => {
-    const v = visible(); if (!v.length) return;
-    const k = v.indexOf(sel), next = v[(k + d + v.length) % v.length];
-    detail ? enter(next) : open(next);
+    const v = visible(); if (opened < 0 || !v.length) return;
+    const k = v.indexOf(opened);
+    enter(v[k < 0 ? 0 : (k + d + v.length) % v.length]);
   };
 
-  const openRepo = (i) => {
-    const p = P[i];
-    if (p && p.link) { window.open(p.link, "_blank", "noopener"); flash("opening " + p.link.replace("https://", "") + " ..."); }
-    else flash("no public repo for " + (p ? p.name : "this one"));
-  };
-  let flashT = 0;
-  const flash = (msg) => {
-    status.textContent = msg;
-    clearTimeout(flashT);
-    flashT = setTimeout(() => { status.textContent = `${visible().length} of ${P.length} items` + (sel >= 0 ? ", 1 selected" : ""); }, 2200);
-  };
-  $$(".folder", grid).forEach((f) => {
-    const i = +f.dataset.i;
-    f.addEventListener("click", () => enter(i));
-    f.addEventListener("dblclick", (e) => { e.preventDefault(); openRepo(i); });
-    // keyboard parity: the folder is a button, so enter/space should do the same thing
-    f.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); enter(i); } });
-  });
+  $$(".folder", grid).forEach((f) => $(".folder__open", f).addEventListener("click", () => enter(+f.dataset.i)));
+  $$("li", subs).forEach((li) => li.addEventListener("click", () => enter(+li.dataset.sub)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && currentApp?.id === "projects") exit(); });
   $("#finderBack").addEventListener("click", () => step(-1));
   $("#finderFwd").addEventListener("click", () => step(1));
-  $("#finderSearch").addEventListener("input", (e) => { exit(); query = e.target.value.trim().toLowerCase(); applyFilter(); });
+  search.addEventListener("input", () => { exit(); query = search.value.trim().toLowerCase(); applyFilter(); });
   $$("#finderTags li").forEach((li) => li.addEventListener("click", () => { exit(); tagFilter = tagFilter === li.dataset.tag ? null : li.dataset.tag; applyFilter(); }));
-  $$("[data-fnav]").forEach((li) => li.addEventListener("click", () => {
-    $$("[data-fnav]").forEach((x) => x.classList.toggle("cur", x === li));
-    $("#finderTitle").textContent = li.textContent.replace("☁", "").trim();
-    if (li.dataset.fnav === "projects") { exit(); tagFilter = null; query = ""; $("#finderSearch").value = ""; applyFilter(); }
-    else { // every other "place" just shows an empty folder
-      $$(".folder", grid).forEach((f) => f.classList.add("is-hidden"));
-      status.textContent = "0 items";
-      preview.innerHTML = `<p class="finder__hint">nothing here, try <b>projects</b></p>`;
-    }
-  }));
-  $("#finderShare").addEventListener("click", () => { const p = P[sel]; if (p && p.link) window.open(p.link, "_blank", "noopener"); });
-  status.textContent = `${P.length} items · click a folder to open it`;
+  $("[data-fnav=projects]").addEventListener("click", () => { exit(); tagFilter = null; query = search.value = ""; applyFilter(); });
+  applyFilter();
   window.__openProject = enter;
-  return () => open(0);
 }
 
 /* ============================================================
@@ -1339,7 +1119,6 @@ function activate(screen, sliding = false) {
     if (id === "ask") startChat();
     if (id === "skills") $$("#skills h2.decode").forEach(decodeTo);
     if (id === "experience") startVHS();
-    if (id === "projects") window.__openFirstProject?.();
     if (id === "honors") { $$("#honors h2.decode").forEach(decodeTo); setTimeout(() => SFX.ding(), 500); }
     if (id === "contact") runNet();
   }
@@ -1349,7 +1128,6 @@ function primeApps() {
   const was = reduced; reduced = true;
   try {
     started.skills = true; $$("#skills h2.decode").forEach(decodeTo);
-    started.projects = true; window.__openFirstProject?.();
     started.honors = true; $$("#honors h2.decode").forEach(decodeTo);
     started.contact = true; runNet();
     primeVHS();
@@ -1509,7 +1287,7 @@ initTheme();
 renderMeters();
 const monitor = createGraph();
 renderVHS();
-window.__openFirstProject = renderFinder();
+renderFinder();
 renderDesktop();
 renderChat();
 renderTrophies();
