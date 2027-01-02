@@ -771,7 +771,7 @@ body[data-theme=amber] .desktop__wall { filter: sepia(.38); }
 .tb-traffic { gap: 7px; }
 .tb-traffic i { width: 12px; height: 12px; }
 .tb-traffic i:nth-child(3) { background: #80e1ab; box-shadow: none; }
-.screen--home { left: 0; justify-content: flex-start; align-items: center; padding-left: 3vw; }
+.screen--home { left: 0; justify-content: flex-start; align-items: center; padding-left: 7.5vw; }
 .window--term {
   font-family: var(--font-mono); text-transform: none;
   width: min(49vw, 790px); height: auto; background: #19152dfc;
