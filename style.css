@@ -657,7 +657,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .about-copy p { margin-top: 18px; font-size: 19px; line-height: 1.5; }
 .about-copy p :is(a, button) { color: var(--phos); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .untyped { opacity: 0; }
-.about-caret { display: inline-block; width: .5em; height: .75em; margin-right: -.5em; background: var(--phos); vertical-align: baseline; }
+.type-caret { display: inline-block; width: .5em; height: .75em; margin-right: -.5em; background: var(--phos); margin-top: -.5em; vertical-align: baseline; }
+.term h1 .type-caret { width: .3em; height: .54em; margin-right: -.3em; }
 .about-copy p :is(a, button):hover { color: var(--phos-bright); text-decoration-style: solid; }
 .about-card {
   display: grid; justify-items: center; gap: 10px; text-align: center;
@@ -782,7 +783,7 @@ body[data-theme=amber] .desktop__wall { filter: sepia(.38); }
 .term > * { flex: none; }
 .command, .term__live { display: flex; align-items: center; gap: .8ch; font-size: .94em; }
 .term b { color: #84ecc4; }
-.command span, .term__live > span:first-of-type { color: #c2a2ff; }
+.command > span:first-of-type, .term__live > span:first-of-type { color: #c2a2ff; }
 .term h1 {
   margin: .12em 0 .17em -.02em; color: #ffebd3;
   font: min(20cqw, 13vh) / .78 var(--font-display);
@@ -1128,3 +1129,20 @@ body[data-theme="night"] .bird::before, body[data-theme="night"] .bird::after { 
   body[data-theme="night"] .meteor { display: none; }
   .pop[open] { animation: none; }
 }
+
+/* ===================== LOAD INTRO =====================
+   body.boot plays the entrances once, script.js types the terminal text.
+   boot-wait holds everything still until script.js is ready. */
+.boot .menubar { animation: bootDrop .5s var(--ease) backwards; }
+.boot .window--term { animation: bootOpen .5s .15s cubic-bezier(.3,1.3,.5,1) backwards; }
+.boot .dock { animation: bootRise .55s .3s var(--ease) backwards; }
+.boot .dock__item { animation: bootHop .5s calc(.45s + var(--i, 0) * 70ms) cubic-bezier(.3,1.5,.5,1) backwards; }
+.boot .shortcuts button { animation: bootFade .5s 1.1s backwards; }
+.boot-wait :is(.menubar, .window--term, .dock, .dock__item, .shortcuts button) { animation-play-state: paused; }
+.term :is(.actions, .term__live) { transition: opacity .35s, translate .35s var(--ease); }
+.is-typing .term :is(.actions, .term__live) { opacity: 0; translate: 0 8px; transition: none; }
+@keyframes bootDrop { from { translate: 0 -110%; } }
+@keyframes bootOpen { from { opacity: 0; scale: .86; translate: 0 30px; } }
+@keyframes bootRise { from { opacity: 0; translate: 0 130%; } }
+@keyframes bootHop { from { opacity: 0; translate: 0 34px; } }
+@keyframes bootFade { from { opacity: 0; } to { opacity: 1; } }

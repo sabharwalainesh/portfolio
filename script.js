@@ -214,40 +214,82 @@ async function typeInto(el, text, speed = 16, alive = () => true) {
     await sleep(ch === "\n" ? speed * 5 : speed + Math.random() * speed);
   }
 }
-// Types the about text out on every visit. The words stay in place, see-through,
+// Types out the text already inside `roots`, in order. The words stay in place, see-through,
 // until the caret reaches them, so nothing on the page shifts while it runs.
-let stopAbout = () => {};
-function typeAbout() {
-  stopAbout();
-  if (reduced) return;
-  const copy = $(".about-copy"), caret = document.createElement("i"), parts = [];
-  caret.className = "about-caret";
-  const walk = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
-  while (walk.nextNode()) if (walk.currentNode.data.trim()) parts.push(walk.currentNode);
+// Returns a function that finishes the text at once.
+function typeOut(roots, { alive, pace, delay = 350, done = () => {} }) {
+  const caret = document.createElement("i"), parts = [];
+  caret.className = "type-caret";
+  for (const root of roots) {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) if (walk.currentNode.data.trim()) parts.push(walk.currentNode);
+  }
   const rest = parts.map((node) => {
     const span = document.createElement("span");
     span.className = "untyped"; span.textContent = node.data;
     node.data = ""; node.after(span);
     return span;
   });
-  let k = 0, timer;
-  stopAbout = () => {
+  let k = 0, timer, over = false;
+  const finish = () => {
+    if (over) return;
+    over = true;
     clearTimeout(timer); caret.remove();
     rest.forEach((span, i) => { parts[i].data += span.textContent; span.remove(); });
-    copy.removeEventListener("click", stopAbout);
-    stopAbout = () => {};
+    done();
   };
-  copy.addEventListener("click", stopAbout);               // impatient? click to skip
   const tick = () => {
-    if (k === rest.length || document.hidden || currentApp?.id !== "about") return stopAbout();
-    const text = rest[k].firstChild, ch = text.data[0];
+    if (k === rest.length || document.hidden || !alive()) return finish();
+    const span = rest[k], text = span.firstChild, ch = text.data[0];
     if (!parts[k].data) parts[k].after(caret);
     parts[k].appendData(ch); text.deleteData(0, 1);
-    const heading = rest[k].closest("h2");
     if (!text.length) k++;
-    timer = setTimeout(tick, (heading ? 45 : 18) + Math.random() * 18 + (/[.,!]/.test(ch) ? 140 : 0));
+    timer = setTimeout(tick, pace(span, ch, !text.length));
   };
-  timer = setTimeout(tick, 350);
+  timer = setTimeout(tick, delay);
+  return finish;
+}
+// The about text types itself on every visit.
+let stopAbout = () => {};
+function typeAbout() {
+  stopAbout();
+  if (reduced) return;
+  const copy = $(".about-copy");
+  stopAbout = typeOut([copy], {
+    alive: () => currentApp?.id === "about",
+    pace: (span, ch) => (span.closest("h2") ? 45 : 18) + Math.random() * 18 + (/[.,!]/.test(ch) ? 140 : 0),
+    done: () => copy.removeEventListener("click", stopAbout),
+  });
+  copy.addEventListener("click", stopAbout);               // impatient? click to skip
+}
+// First load: the desktop slides in (CSS, body.boot) while the terminal runs whoami.
+// A click or a key skips to the end.
+function playIntro() {
+  const { body } = document;
+  if (reduced || !body.classList.contains("boot")) { body.classList.remove("boot", "boot-wait"); return; }
+  if (document.hidden) {                                   // opened in a background tab: wait to be seen
+    document.addEventListener("visibilitychange", playIntro, { once: true });
+    return;
+  }
+  const skip = () => stop();
+  body.classList.add("is-typing");
+  const stop = typeOut([$(".command span:last-child"), $(".term h1"), $(".intro")], {
+    delay: 750,
+    alive: () => currentApp?.id === "hero",
+    pace: (span, ch, last) => {
+      if (span.closest(".command")) return last ? 380 : 75 + Math.random() * 45;
+      if (span.closest("h1")) return 65 + Math.random() * 35 + (last ? 120 : 0);
+      return 16 + Math.random() * 14;
+    },
+    done: () => {
+      body.classList.remove("is-typing");
+      removeEventListener("pointerdown", skip, true);
+      removeEventListener("keydown", skip, true);
+    },
+  });
+  addEventListener("pointerdown", skip, true);
+  addEventListener("keydown", skip, true);
+  body.classList.remove("boot-wait");
 }
 async function decodeTo(el) {
   const final = el.dataset.text || el.textContent;
@@ -1074,7 +1116,7 @@ async function runNet() {
 function renderDock() {
   const labels = ["Terminal", "About", "Skills", "Work", "Projects", "Honors", "Ask AI", "Contact"];
   $("#dockInner").innerHTML = apps.map(([id], i) => `
-    <button class="dock__item" data-app="${id}" data-goto="${id}">
+    <button class="dock__item" style="--i:${i}" data-app="${id}" data-goto="${id}">
       <img src="assets/icons/${id}.svg" alt="">${labels[i]}
     </button>`).join("");
 }
@@ -1297,3 +1339,4 @@ screenSwitcher();
 juice();
 activate($("#hero"));
 primeApps();
+playIntro();
